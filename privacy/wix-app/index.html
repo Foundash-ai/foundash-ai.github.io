@@ -58,7 +58,7 @@
   a { color:var(--paper); }
   :focus-visible { outline:2px solid var(--paper); outline-offset:3px; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://getfoundash.com/privacy/wix-app/#page","url":"https://getfoundash.com/privacy/wix-app/","name":"Privacy: Foundash app for Wix","publisher":{"@id":"https://getfoundash.com/#org"},"dateModified":"2026-12-12"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://getfoundash.com/privacy/wix-app/#page","url":"https://getfoundash.com/privacy/wix-app/","name":"Privacy: Foundash app for Wix","publisher":{"@id":"https://getfoundash.com/#org"},"dateModified":"2026-12-14"}</script>
 </head>
 <body>
 <main>
@@ -70,19 +70,20 @@
 
   <h2>What the app collects</h2>
   <p>When you use the app's page in your Wix dashboard, it saves what you type: your business name, your website if you add one, what your business does, your city and state, the customer question you pick, and your email address if you add one. It also saves two IDs from Wix that tell us which site the details belong to, the dates you saved them, and the result of your check.</p>
-  <p>If you ask us to let you know about weekly tracking, it also saves the email address you give for that, the date, and the price you were shown.</p>
+  <p>If you buy weekly tracking, it also saves the questions you pick, each week's result, ChatGPT's full answers so you can read them, and whether your plan is active. Wix takes the payment, so we never see your card.</p>
   <p>The app doesn't read anything else from your Wix site or account. It sets no cookies and has no analytics.</p>
   <p>Wix also shows us a list of the sites that have the app, with each site's address, business name, location and business email, and the owner's Wix login email. The login email is there because of a permission Wix's install screen asks you to allow, "Read site, business, and email details". Wix adds that permission to every new app, and it can't be removed. We use the list only to help you if you contact us.</p>
 
   <h2>What we do with it</h2>
-  <p>We use it to run your free check, to show you the result, and to email you when the result is ready if you gave us an address. We don't sell it or use it for advertising. We won't send you marketing emails unless you ask to hear about weekly tracking. If you do, we'll email you once if we add it, and you can take yourself off the list on the app's page.</p>
+  <p>We use it to run your checks, to show you the results, and to email you about them if you gave us an address: when your free check is ready, and when your weekly answers really change. We don't sell it or use it for advertising, and we won't send you marketing emails.</p>
 
   <h2>How the check works</h2>
   <p>We type your question into ChatGPT, which is made by OpenAI, 10 times with web search on. Your question is the only thing we type into ChatGPT. We use Claude, an AI assistant made by Anthropic, to help run the check and count the answers, so Claude also reads your details and the answers.</p>
+  <p>For weekly tracking we ask up to 10 questions, 30 times a week in all. We may send those questions through OpenAI's API instead of the ChatGPT app. Your results say so when we do.</p>
 
   <h2>Where it's kept</h2>
-  <p>The app's page and server code run on Wix, so your details pass through Wix on their way to storage. We store them as a file in a private GitHub repository that only Foundash can open. Each time your details change, the repository keeps the earlier version in its history. We also keep the 10 answers ChatGPT gave, so we can recheck the count.</p>
-  <p>When you ask for a check, the repository opens a short note for us with your business name, what it does, your city, your website and your question, and GitHub emails us that note. The note doesn't include your email address. The ChatGPT chats with your question stay in our ChatGPT account, and Claude keeps a record of its work on our computer. Our notes are kept in Apple's iCloud Drive and can include your details and the answers.</p>
+  <p>The app's page and server code run on Wix, so your details pass through Wix on their way to storage. We store them as a file in a private GitHub repository that only Foundash can open. Each time your details change, the repository keeps the earlier version in its history. We also keep the answers ChatGPT gave, so we can recheck the count.</p>
+  <p>When you ask for a check, the repository opens a short note for us with your business name, what it does, your city, your website and your question, and GitHub emails us that note. The note doesn't include your email address. When a site on the weekly plan needs something from us, the note does include your email address, so we can reach you. The ChatGPT chats with your question stay in our ChatGPT account, and Claude keeps a record of its work on our computer. Our notes are kept in Apple's iCloud Drive and can include your details and the answers.</p>
 
   <h2>Who else sees it</h2>
   <p>Wix, GitHub, OpenAI (your question only), Anthropic, Google (which runs our email) and Apple (which stores our notes in iCloud Drive) handle parts of your details as described above. Their privacy policies are at <a href="https://www.wix.com/about/privacy">wix.com/about/privacy</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">docs.github.com</a>, <a href="https://openai.com/policies/privacy-policy/">openai.com/policies</a>, <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>, <a href="https://policies.google.com/privacy">policies.google.com</a> and <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>

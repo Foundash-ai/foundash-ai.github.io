@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI's API vs the ChatGPT website: a test | Foundash</title>
+<meta name="description" content="We asked both for a dentist, a hair salon and a plumber, 10 times each. Of the 17 businesses the ChatGPT website kept naming, the API kept naming 3.">
+<link rel="canonical" href="https://getfoundash.com/research/chatgpt-api-vs-website/">
+<meta property="og:url" content="https://getfoundash.com/research/chatgpt-api-vs-website/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenAI's API and the ChatGPT website name different businesses">
+<meta property="og:description" content="We asked both for a dentist, a hair salon and a plumber, 10 times each. Of the 17 businesses the ChatGPT website kept naming, the API kept naming 3.">
+<meta property="og:image" content="https://getfoundash.com/research/chatgpt-api-vs-website/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Of the 17 businesses the ChatGPT website kept naming, OpenAI's API kept naming 3.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://getfoundash.com/research/chatgpt-api-vs-website/og.jpg">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#07090f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://getfoundash.com/#org","name":"Foundash","url":"https://getfoundash.com/","logo":"https://getfoundash.com/apple-touch-icon.png"},{"@type":"Article","@id":"https://getfoundash.com/research/chatgpt-api-vs-website/#article","headline":"OpenAI's API and the ChatGPT website name different businesses","description":"We asked both for a dentist, a hair salon and a plumber, 10 times each. Of the 17 businesses the ChatGPT website kept naming, the API kept naming 3.","url":"https://getfoundash.com/research/chatgpt-api-vs-website/","image":"https://getfoundash.com/research/chatgpt-api-vs-website/og.jpg","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@id":"https://getfoundash.com/#org"},"publisher":{"@id":"https://getfoundash.com/#org"},"isBasedOn":{"@id":"https://getfoundash.com/research/chatgpt-api-vs-website/#data"},"citation":["https://brandlight.ai/research/ui-vs-api","https://surfer.ai/blog/llm-scraped-ai-answers-vs-api-results/","https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/"]},{"@type":"Dataset","@id":"https://getfoundash.com/research/chatgpt-api-vs-website/#data","name":"Businesses named by the ChatGPT website and by OpenAI's API, December 22, 2026","description":"How many of 10 answers named each business on the ChatGPT website and through OpenAI's API, for three questions about Charlotte, NC. Business names are replaced with letters.","url":"https://getfoundash.com/research/chatgpt-api-vs-website/","creator":{"@id":"https://getfoundash.com/#org"},"temporalCoverage":"2026-12-22","spatialCoverage":"Charlotte, NC","distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://getfoundash.com/research/chatgpt-api-vs-website/counts.csv"}}]}</script>
+<style>
+:root{color-scheme:dark;--bg:#07090f;--win:#0c0f16;--line:#ffffff17;--t1:#f7f8f8;--t2:#ccd2de;--t3:#9298a5;--off:#ffffff14;--web:#d08c3c;--api:#5b9df0}
+*{box-sizing:border-box}
+html{background:var(--bg);scrollbar-color:#33353a var(--bg)}
+body{margin:0;background:var(--bg);color:var(--t2);font:400 17px/1.62 Geist,Inter,system-ui,sans-serif;letter-spacing:-.008em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p,ul,figure,table{margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+::selection{background:#ffffff2e}
+:focus-visible{outline:2px solid #d0d6e0;outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.link{color:var(--t1);text-decoration:underline;text-decoration-color:#ffffff4d;text-underline-offset:4px;transition:text-decoration-color .15s}
+.link:hover{text-decoration-color:currentColor}
+
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;max-width:1200px;height:64px;margin:0 auto;padding:0 20px}
+.mark{display:block;width:124px;height:auto;margin:-3px 0 0 -6px}
+.pill{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:10px;background:#fff;color:#0a0c12;font-size:14px;font-weight:500;white-space:nowrap;transition:background .18s}
+.pill:hover{background:#e6e9ef}.pill.big{height:44px;padding:0 17px;font-size:15px}
+/* the same night sky as the homepage, fading out behind the title */
+.sky{position:absolute;inset:0 0 auto;height:560px;background:url(/art/night.jpg) 50% 0/max(118vw,1660px) auto no-repeat;opacity:.6;-webkit-mask-image:linear-gradient(#000 20%,transparent 92%);mask-image:linear-gradient(#000 20%,transparent 92%)}
+
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:clamp(48px,9vh,92px) 20px 0}
+h1{color:var(--t1);font-size:clamp(34px,5.4vw,54px);font-weight:500;line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
+.by{display:flex;gap:14px;margin-top:20px;font-size:15px;color:#c3cad8}.by time{color:#a2abbd}
+.lede{margin-top:26px;font-size:clamp(18px,2.2vw,21px);line-height:1.5;color:#e4e9f3;text-wrap:pretty}
+article>h2{margin-top:52px;color:var(--t1);font-size:23px;font-weight:500;line-height:1.25;letter-spacing:-.022em;text-wrap:balance}
+article>p,article>ul{margin-top:14px;max-width:66ch;text-wrap:pretty}
+article>p.lede{max-width:none;margin-top:26px}
+article>p.small{margin-top:14px;max-width:none;font-size:16px;color:#aeb6c5}
+article>ul{padding-left:1.15em}li+li{margin-top:9px}li::marker{color:#6d7480}
+.note{font-size:14.5px;line-height:1.5;color:var(--t3)}
+
+/* the chart */
+figure{margin:44px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--win)}
+.f-top{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;padding:18px 22px;border-bottom:1px solid var(--line)}
+.f-top h2{color:var(--t1);font-size:16px;font-weight:500;letter-spacing:-.012em}
+.tabs{display:flex;gap:4px;margin-left:-10px}
+.tabs button{height:32px;padding:0 11px;border-radius:8px;font-size:14px;color:var(--t3);transition:color .15s,background .15s}
+.tabs button:hover{color:var(--t1)}.tabs [aria-selected=true]{color:var(--t1);background:#ffffff17}
+.pane{padding:14px 22px 8px}.pane+.pane{border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:400;text-align:left}
+.pane th[scope=row]{padding:7px 12px 7px 0;font-size:15px;color:var(--t2);white-space:nowrap}
+.pane thead th{vertical-align:bottom;padding:4px 0 8px;font-size:14px;font-weight:500;color:var(--t1)}
+.pane thead th::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:2px;background:var(--c)}
+.web{--c:var(--web)}.api{--c:var(--api)}
+.pane td{padding:7px 0;width:38%}.pane thead td{width:auto}
+.pane td.web,.pane thead .web{padding-right:13px}.pane td.api,.pane thead .api{padding-left:13px}
+.pane tbody td{white-space:nowrap}
+.grp th{padding:14px 0 6px;font-size:14px;color:var(--t3)}
+tbody:first-of-type .grp th{padding-top:4px}tbody+tbody .grp th{border-top:1px solid var(--line);padding-top:16px}tbody:not(:last-child) tr:last-child>*{padding-bottom:14px}
+.cells{display:inline-grid;grid-template-columns:repeat(10,1fr);gap:3px;width:calc(100% - 34px);vertical-align:middle}
+.cells i{height:14px;border-radius:2px;background:var(--off)}.cells .on{background:var(--c)}
+td b{display:inline-block;width:34px;text-align:right;font-size:14px;font-weight:500;color:var(--t1);vertical-align:middle}td .zero{color:#7f8591}
+figcaption{padding:14px 22px 18px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55;color:var(--t3);text-wrap:pretty}
+
+.t-wrap{margin-top:20px;border:1px solid var(--line);border-radius:14px;background:var(--win)}
+.agree th,.agree td{padding:11px 18px;font-size:15px;color:var(--t2)}.agree thead th{font-size:14px;color:var(--t3);vertical-align:bottom;line-height:1.35}
+.agree tbody tr>*{border-top:1px solid var(--line)}.agree td{color:var(--t1);font-weight:500}.agree tbody th{width:40%}
+
+.ask-us{margin-top:72px;padding:30px 30px 32px;border:1px solid var(--line);border-radius:16px;background:var(--win)}
+.ask-us h2{color:var(--t1);font-size:24px;font-weight:500;line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.ask-us p{margin:12px 0 22px;max-width:58ch;text-wrap:pretty}
+.foot{position:relative;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;max-width:760px;margin:56px auto 0;padding:22px 20px 44px;font-size:14px;color:#83868f}
+.foot span+span{display:flex;gap:20px}.foot a:hover{color:#fff}
+
+@media (max-width:620px){
+ body{font-size:16.5px}article>h2{margin-top:44px;font-size:21px}
+ .f-top,.pane,figcaption{padding-left:16px;padding-right:16px}
+ .pane th[scope=row]{padding-right:10px;font-size:14px}.pane thead th{font-size:13px;line-height:1.3}.pane thead th::before{margin-right:6px}
+ .pane td{width:36%}.pane td.web,.pane thead .web{padding-right:6px}.pane td.api,.pane thead .api{padding-left:6px}
+ .cells{gap:2px;width:calc(100% - 22px)}.cells i{height:12px;border-radius:1px}td b{width:22px;font-size:13px}
+ .agree th,.agree td{padding:10px 14px;font-size:14px}.agree thead th{font-size:13px}
+ .ask-us{padding:24px 20px 26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a href="/" aria-label="Foundash home"><img src="/logo-white.png" width="290" height="128" alt="foundash" class="mark"></a><a class="pill" href="/#start">Get a free check</a></header>
+<div class="sky" aria-hidden="true"></div>
+<main>
+<article>
+<h1>OpenAI's API and the ChatGPT website name different businesses</h1>
+<p class="by"><span>Foundash</span> <time datetime="2026-12-22">December 22, 2026</time></p>
+<p class="lede">We asked both for a dentist, a hair salon and a plumber in Charlotte, NC, 10 times each. The ChatGPT website kept naming the same 17 businesses, and the API kept naming only 3 of them.</p>
+<p class="small">This was a small test in one city on one morning. Two <a class="link" href="#bigger">bigger tests</a> found a similar gap for brands.</p>
+
+<figure>
+<div class="f-top"><h2 id="chart">How many of 10 answers named each business</h2>
+<div class="tabs" role="tablist" aria-labelledby="chart" hidden><button type="button" role="tab" id="t-dentist" aria-controls="p-dentist" aria-selected="true">Dentist</button><button type="button" role="tab" id="t-salon" aria-controls="p-salon" aria-selected="false" tabindex="-1">Hair salon</button><button type="button" role="tab" id="t-plumber" aria-controls="p-plumber" aria-selected="false" tabindex="-1">Plumber</button></div></div>
+<div class="pane" id="p-dentist" role="tabpanel" aria-labelledby="t-dentist">
+<table><caption class="sr">How many of 10 answers named each business when asked for a dentist in Charlotte, NC</caption>
+<thead><tr><td></td><th scope="col" class="web">ChatGPT website</th><th scope="col" class="api">OpenAI's API</th></tr></thead>
+<tbody><tr class="grp"><th colspan="3" scope="colgroup">The website kept naming these. The API kept naming 1 of the 6.</th></tr>
+<tr><th scope="row">Dentist A</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>10<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>4<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Dentist B</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>10<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Dentist C</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>9<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Dentist D</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><b>6<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Dentist E</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><b>6<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Dentist F</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>3<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>1<span class="sr"> of 10</span></b></td></tr></tbody>
+<tbody><tr class="grp"><th colspan="3" scope="colgroup">Only the API kept naming these.</th></tr>
+<tr><th scope="row">Dentist G</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>9<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Dentist H</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>8<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Dentist I</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><b>6<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Dentist J</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>4<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Dentist K</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>4<span class="sr"> of 10</span></b></td></tr></tbody></table></div>
+<div class="pane" id="p-salon" role="tabpanel" aria-labelledby="t-salon">
+<table><caption class="sr">How many of 10 answers named each business when asked for a hair salon in Charlotte, NC</caption>
+<thead><tr><td></td><th scope="col" class="web">ChatGPT website</th><th scope="col" class="api">OpenAI's API</th></tr></thead>
+<tbody><tr class="grp"><th colspan="3" scope="colgroup">The website kept naming these. The API kept naming 2 of the 6.</th></tr>
+<tr><th scope="row">Salon A</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>10<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>8<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Salon B</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>10<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>4<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Salon C</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>9<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Salon D</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><b>8<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Salon E</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>4<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Salon F</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>3<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>2<span class="sr"> of 10</span></b></td></tr></tbody>
+<tbody><tr class="grp"><th colspan="3" scope="colgroup">Only the API kept naming these.</th></tr>
+<tr><th scope="row">Salon G</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><b>6<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Salon H</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><b>5<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Salon I</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>4<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Salon J</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>3<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Salon K</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>3<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Salon L</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>3<span class="sr"> of 10</span></b></td></tr></tbody></table></div>
+<div class="pane" id="p-plumber" role="tabpanel" aria-labelledby="t-plumber">
+<table><caption class="sr">How many of 10 answers named each business when asked for a plumber in Charlotte, NC</caption>
+<thead><tr><td></td><th scope="col" class="web">ChatGPT website</th><th scope="col" class="api">OpenAI's API</th></tr></thead>
+<tbody><tr class="grp"><th colspan="3" scope="colgroup">The website kept naming these. The API kept naming 0 of the 5.</th></tr>
+<tr><th scope="row">Plumber A</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>10<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Plumber B</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><b>9<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Plumber C</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><b>6<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>1<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Plumber D</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><b>5<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Plumber E</th><td class="web"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>4<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td></tr></tbody>
+<tbody><tr class="grp"><th colspan="3" scope="colgroup">Only the API kept naming these.</th></tr>
+<tr><th scope="row">Plumber F</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>7<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Plumber G</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><b>7<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Plumber H</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><b>6<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Plumber I</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><b>5<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Plumber J</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>4<span class="sr"> of 10</span></b></td></tr>
+<tr><th scope="row">Plumber K</th><td class="web"><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0<span class="sr"> of 10</span></b></td><td class="api"><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>3<span class="sr"> of 10</span></b></td></tr></tbody></table></div>
+<figcaption>Each square is one answer that named the business. "Kept naming" means at least 3 of the 10. Businesses below that on both sides are only in the <a class="link" href="counts.csv" download>full counts</a>. We left the names out because these are real businesses that didn't ask to be in a test.</figcaption>
+</figure>
+
+<h2>If you use an AI tracker</h2>
+<p>The API is how other software asks OpenAI's models a question without opening ChatGPT, and some of the tools that track what ChatGPT says about a business collect their answers this way. SparkToro used one for <a class="link" href="https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/" target="_blank" rel="noopener noreferrer">its January study</a>. An early look there suggested the API was less of a problem than the author expected, and they asked others to keep testing it.</p>
+<p>In our test, a report built on the API would have left out most of the businesses the website kept naming, so if you pay for one of these tools, ask where its answers come from.</p>
+
+<h2>How often the website agrees with itself</h2>
+<p>ChatGPT changes its answers from one chat to the next, so we also compared the website's answers with each other to see how much difference is normal.</p>
+<div class="t-wrap"><table class="agree"><caption class="sr">Share of names two answers had in common</caption><thead><tr><th scope="col">Names two answers shared</th><th scope="col">Both from the website</th><th scope="col">Website and API</th></tr></thead><tbody><tr><th scope="row">Dentist</th><td>64%</td><td>5%</td></tr><tr><th scope="row">Hair salon</th><td>59%</td><td>15%</td></tr><tr><th scope="row">Plumber</th><td>49%</td><td>1%</td></tr></tbody></table></div>
+<p class="note">These are averages over every pair of answers. For one pair, we divided the names that were in both by all the names in the two.</p>
+
+<h2>The website's answers had a map</h2>
+<p>28 of the 30 website answers came with a map and a card for each business. None of the API's answers had a map, and most of their links went to review and listing pages or the businesses' own websites.</p>
+<p>Our best guess is that the website looks businesses up in a listings service our API setup didn't have, though we haven't found anything from OpenAI that says so.</p>
+
+<h2>How we ran it</h2>
+<ul>
+<li>Both got the same three questions, worded like this: "Can you recommend a dentist in Charlotte, NC?"</li>
+<li>For the website, we used chatgpt.com without signing in and started a new chat each time.</li>
+<li>For the API, we used the Responses API and the chat-latest model, with web search turned on and the location set to the United States.</li>
+<li>All 60 answers came in on December 22, 2026, between 11:14 and 11:31 AM ET.</li>
+<li>We wrote down two pass marks before asking anything, and the API missed both. It had to keep naming at least two thirds of the 17 businesses, and it kept naming 3. Its answers also had to match the website's at least 80% as well as the website's match each other, for two of the three questions. The closest was hair salons, at 26%.</li>
+<li>Claude, an AI assistant, ran the questions and counted the names.</li>
+</ul>
+
+<h2>What we didn't test</h2>
+<p>We didn't try other cities, other kinds of business, other API models or signed-in ChatGPT accounts, and some of those might come out closer. We also don't know which model ChatGPT gives people who aren't signed in.</p>
+<p>We sell checks that use the ChatGPT website, so this result suits us.</p>
+
+<h2 id="bigger">Bigger tests</h2>
+<p><a class="link" href="https://brandlight.ai/research/ui-vs-api" target="_blank" rel="noopener noreferrer">Brandlight</a> compared 834 ChatGPT questions about the World Cup and found that 11% of the brands overlapped. <a class="link" href="https://surfer.ai/blog/llm-scraped-ai-answers-vs-api-results/" target="_blank" rel="noopener noreferrer">Surfer</a> ran 1,000 questions through five AI products and never got past 32%. Both companies sell AI tracking too.</p>
+</article>
+
+<aside class="ask-us"><h2>See who ChatGPT names when people ask for a business like yours</h2>
+<p>Tell us what you do and where. We ask the real website 10 times and email you a page showing how often it named you and who it named instead. The first check is free, and weekly tracking is $19 a month for websites on Wix.</p>
+<a class="pill big" href="/#start">Get a free check</a></aside>
+</main>
+<footer class="foot"><span>© 2026 Foundash. Run by Patrick Narcio in Northern Virginia.</span><span><a href="/research/">Older research</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span></footer>
+<script>
+(function(){
+  var list=document.querySelector('.tabs'), tabs=[].slice.call(list.children);
+  function pick(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()}
+  list.hidden=false;pick(tabs[0]);
+  tabs.forEach(function(t,i){t.onclick=function(){pick(t)};t.onkeydown=function(e){var d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true)}}});
+})();
+</script>
+<script src="/site.js"></script>
+</body>
+</html>

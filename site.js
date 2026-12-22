@@ -7,7 +7,7 @@
 (function () {
   // The address that saves requests and counts visits. Empty means nothing is sent,
   // and the free check form opens the visitor's email app instead.
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwwALjV8nSSdYZSXtUDaBCLogtNi32iDehHq0tmeVMJHVaAQNKrWXqgZdEzdd7fFxE/exec';
 
   var params = new URLSearchParams(location.search);
   var from = cameFrom();

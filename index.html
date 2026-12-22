@@ -90,7 +90,7 @@ h1{max-width:14ch;font-size:clamp(42px,5.1vw,76px);font-weight:550;line-height:1
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 11px 11px 13px}
 .open .bar{padding-top:11px;border-top:1px solid #ffffff14}
 .picks{display:flex;gap:6px;min-width:0}
-.picks button{height:30px;padding:0 11px;border-radius:999px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff1f;font-size:13px;white-space:nowrap;color:#b7c0d2;transition:color .15s,box-shadow .15s,background .15s}
+.picks button{height:30px;padding:0 10px;border-radius:999px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff1f;font-size:13px;white-space:nowrap;color:#b7c0d2;transition:color .15s,box-shadow .15s,background .15s}
 .picks button:hover,.picks button[aria-pressed=true]{color:#fff;background:#ffffff1a;box-shadow:inset 0 0 0 1px #ffffff47}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .err{padding:0 20px 12px;font-size:14px;color:#ffb4a8}
@@ -109,8 +109,10 @@ h1{max-width:14ch;font-size:clamp(42px,5.1vw,76px);font-weight:550;line-height:1
  h1{font-size:clamp(34px,11.5vw,56px)}.lede{max-width:46ch}
  .ask{margin-top:24px}.pair{grid-template-columns:1fr}.pair label+label{border-left:0;border-top:1px solid #ffffff14}
 }
-@media (max-width:560px){.picks button:nth-child(n+3){display:none}.bar{padding-left:11px}.say{padding:17px 17px 14px}}
-@media (max-width:400px){.picks{display:none}.bar .pill{flex:1}}
+@media (max-width:640px){.picks button:not([data-online]){display:none}}
+@media (max-width:560px){.bar{padding-left:11px}.say{padding:17px 17px 14px}}
+@media (max-width:400px){.bar .pill{flex:1}}
+@media (max-width:374px){.bar{flex-wrap:wrap}.bar .pill{flex:1 0 100%}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after,::placeholder{animation:none!important;transition:none!important}}
 /* ---- first screen, version 4 ---- */
 :root{--bg:#07090f;--win:#0c0f16;--gold:#f3b673}
@@ -394,10 +396,10 @@ h4,q{margin:0}
     <h1>See if ChatGPT<br>recommends you.</h1>
     <p class="lede">We keep asking it what your customers ask, and count how often it names you.</p>
     <form class="ask" data-signup data-mailto="patricksmediastudio@gmail.com" novalidate>
-        <div class="say">Can you recommend <span data-an>a</span> <input name="kind" aria-label="What you do" placeholder="dentist" maxlength="60" autocomplete="off" autocapitalize="none" enterkeyhint="next"> in <input name="town" aria-label="Your town" placeholder="Reston, VA" maxlength="60" autocomplete="off" enterkeyhint="next">?</div>
+        <div class="say">Can you recommend <span data-an>a</span> <input name="kind" aria-label="What you do" placeholder="dentist" maxlength="60" autocomplete="off" autocapitalize="none" enterkeyhint="next"><span data-where> in <input name="town" aria-label="Your town" placeholder="Reston, VA" maxlength="60" autocomplete="off" enterkeyhint="next"></span>?</div>
         <div class="more"><div>
           <div class="pair">
-            <label>Your business name<input name="biz" autocomplete="organization" maxlength="120" placeholder="e.g. Tarrow Dental" enterkeyhint="next"></label>
+            <label><span data-biz>Your business name</span><input name="biz" autocomplete="organization" maxlength="120" placeholder="e.g. Tarrow Dental" enterkeyhint="next"></label>
             <label>Your website (optional)<input name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="yourbusiness.com" enterkeyhint="next"></label>
             <label>Where to send the result<input name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@yourbusiness.com" enterkeyhint="send"></label>
           </div>
@@ -407,7 +409,7 @@ h4,q{margin:0}
         <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="err" role="alert" hidden></p>
         <div class="bar">
-          <div class="picks" role="group" aria-label="Examples"><button type="button" aria-pressed="false">Dentist</button><button type="button" aria-pressed="false">Restaurant</button><button type="button" aria-pressed="false">Hair salon</button></div>
+          <div class="picks" role="group" aria-label="Examples"><button type="button" aria-pressed="false">Dentist</button><button type="button" aria-pressed="false">Restaurant</button><button type="button" aria-pressed="false">Hair salon</button><button type="button" aria-pressed="false" data-online>Online business</button></div>
           <button class="pill big" type="submit"><span data-label>Check for free</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </div>
       </form>
@@ -503,10 +505,10 @@ h4,q{margin:0}
 <section class="end" id="start" data-dawn>
   <div class="e-in"><h2>Get your free check</h2><p class="h-lede">Tell us what you do and where. We'll email you the result.</p>
   <form class="ask" data-signup data-mailto="patricksmediastudio@gmail.com" novalidate>
-        <div class="say">Can you recommend <span data-an>a</span> <input name="kind" aria-label="What you do" placeholder="dentist" maxlength="60" autocomplete="off" autocapitalize="none" enterkeyhint="next"> in <input name="town" aria-label="Your town" placeholder="Reston, VA" maxlength="60" autocomplete="off" enterkeyhint="next">?</div>
+        <div class="say">Can you recommend <span data-an>a</span> <input name="kind" aria-label="What you do" placeholder="dentist" maxlength="60" autocomplete="off" autocapitalize="none" enterkeyhint="next"><span data-where> in <input name="town" aria-label="Your town" placeholder="Reston, VA" maxlength="60" autocomplete="off" enterkeyhint="next"></span>?</div>
         <div class="more"><div>
           <div class="pair">
-            <label>Your business name<input name="biz" autocomplete="organization" maxlength="120" placeholder="e.g. Tarrow Dental" enterkeyhint="next"></label>
+            <label><span data-biz>Your business name</span><input name="biz" autocomplete="organization" maxlength="120" placeholder="e.g. Tarrow Dental" enterkeyhint="next"></label>
             <label>Your website (optional)<input name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="yourbusiness.com" enterkeyhint="next"></label>
             <label>Where to send the result<input name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@yourbusiness.com" enterkeyhint="send"></label>
           </div>
@@ -515,7 +517,7 @@ h4,q{margin:0}
         <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="err" role="alert" hidden></p>
         <div class="bar">
-          <div class="picks" role="group" aria-label="Examples"><button type="button" aria-pressed="false">Dentist</button><button type="button" aria-pressed="false">Restaurant</button><button type="button" aria-pressed="false">Hair salon</button></div>
+          <div class="picks" role="group" aria-label="Examples"><button type="button" aria-pressed="false">Dentist</button><button type="button" aria-pressed="false">Restaurant</button><button type="button" aria-pressed="false">Hair salon</button><button type="button" aria-pressed="false" data-online>Online business</button></div>
           <button class="pill big" type="submit"><span data-label>Check for free</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
         </div>
       </form>
@@ -546,18 +548,27 @@ h4,q{margin:0}
   var article=function(w){return /^[aeiou]/i.test(w)?'an':'a'};
   var ruler=document.createElement('canvas').getContext('2d'), grows=window.CSS&&CSS.supports('field-sizing','content');
   $$('form[data-signup]').forEach(function(f,which){
-    var kind=f.elements.kind, town=f.elements.town, biz=f.elements.biz, email=f.elements.email, weekly=f.elements.weekly||{}, an=$('[data-an]',f), err=$('.err',f), label=$('[data-label]',f), go=$('[type=submit]',f), picks=$$('.picks button',f), done=f.nextElementSibling, touched=false;
+    var kind=f.elements.kind, town=f.elements.town, biz=f.elements.biz, email=f.elements.email, weekly=f.elements.weekly||{}, an=$('[data-an]',f), err=$('.err',f), label=$('[data-label]',f), go=$('[type=submit]',f), picks=$$('.picks button:not([data-online])',f), net=$('[data-online]',f), online=false, done=f.nextElementSibling, touched=false;
     function size(){if(grows)return;[kind,town].forEach(function(i){var c=getComputedStyle(i);ruler.font=c.fontWeight+' '+c.fontSize+' Geist, sans-serif';i.style.width=Math.ceil(ruler.measureText(i.value||i.placeholder).width+8)+'px'})}
     function sync(){an.textContent=article((kind.value||kind.placeholder).trim());picks.forEach(function(p){p.setAttribute('aria-pressed',p.textContent.toLowerCase()===kind.value.trim().toLowerCase())});size()}
+    function placed(){return online||town.value.trim()}
+    // People who sell online have no town, so the question drops it and the request says Online.
+    function sellOnline(on){
+      online=on;net.setAttribute('aria-pressed',on);$('[data-where]',f).hidden=on;
+      kind.placeholder=on?'budgeting app':EX[0][0];kind.setAttribute('aria-label',on?'What you sell':'What you do');
+      $('[data-biz]',f).textContent=on?'Your product or business name':'Your business name';biz.placeholder=on?'e.g. Tarrow Budget':'e.g. Tarrow Dental';
+      if(on&&picks.some(function(p){return p.textContent.toLowerCase()===kind.value.trim().toLowerCase()}))kind.value='';
+    }
     function open(){f.classList.add('open');label.textContent='Get my free check'}
     if(params.get('for'))kind.value=params.get('for').replace(/[^a-z -]/gi,'').slice(0,40);
-    f.addEventListener('input',function(){touched=true;err.hidden=true;sync();if(kind.value.trim()&&town.value.trim().length>2)open()});
+    f.addEventListener('input',function(){touched=true;err.hidden=true;sync();if(online?kind.value.trim().length>2:kind.value.trim()&&town.value.trim().length>2)open()});
     f.addEventListener('focusin',function(){touched=true});
-    picks.forEach(function(p){p.onclick=function(){touched=true;err.hidden=true;kind.value=p.textContent.toLowerCase();sync();(town.value?(open(),biz):town).focus()}});
+    net.onclick=function(){touched=true;err.hidden=true;sellOnline(!online);sync();(kind.value?placed()?(open(),biz):town:kind).focus()};
+    picks.forEach(function(p){p.onclick=function(){touched=true;err.hidden=true;if(online)sellOnline(false);kind.value=p.textContent.toLowerCase();sync();(town.value?(open(),biz):town).focus()}});
     // "Ask for weekly tracking" in the Price section comes back up here with the box ticked.
     if(which===0)$$('[data-weekly]').forEach(function(a){a.addEventListener('click',function(){
       if(f.hidden){f.hidden=false;f.style.display='';done.hidden=true;go.disabled=false}
-      touched=true;weekly.checked=true;$('.weekly',f).hidden=false;open();if(matchMedia('(hover:hover)').matches)(kind.value?town.value?biz:town:kind).focus({preventScroll:true})})});
+      touched=true;weekly.checked=true;$('.weekly',f).hidden=false;open();if(matchMedia('(hover:hover)').matches)(kind.value?placed()?biz:town:kind).focus({preventScroll:true})})});
     sync();if(document.fonts)document.fonts.ready.then(size);
     // Two rounds of examples, then it stays still. It stops the moment someone uses the box.
     if(!calm&&which===0){var i=0,t=setInterval(function(){
@@ -569,18 +580,18 @@ h4,q{margin:0}
     function finished(title,nodes){done.textContent='';var b=document.createElement('b');b.textContent=title;done.appendChild(b);nodes.forEach(function(n){done.append(n)});f.hidden=true;f.style.display='none';done.hidden=false;done.focus()}
     f.addEventListener('submit',function(e){
       e.preventDefault();err.hidden=true;
-      if(!kind.value.trim())return fail('Tell us what you do, like dentist or hair salon.',kind);
-      if(!town.value.trim())return fail('Tell us your town, like Reston, VA.',town);
+      if(!kind.value.trim())return fail(online?'Tell us what you sell, like a budgeting app.':'Tell us what you do, like dentist or hair salon.',kind);
+      if(!placed())return fail('Tell us your town, like Reston, VA.',town);
       if(!f.classList.contains('open')){open();setTimeout(function(){biz.focus()},calm?0:120);return}
       if(!biz.value.trim())return fail('Add your business name, so we know who to look for.',biz);
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))return fail('Add an email address, so we can send your result.',email);
-      var to=f.dataset.mailto, lines=['Business: '+biz.value,'What we do: '+kind.value,'Town: '+town.value,'Website: '+f.elements.site.value,'Email: '+email.value].concat(weekly.checked?'Wants weekly tracking: yes':[]).join('\n');
+      var to=f.dataset.mailto, lines=['Business: '+biz.value,'What we do: '+kind.value,'Town: '+(online?'Online':town.value),'Website: '+f.elements.site.value,'Email: '+email.value].concat(weekly.checked?'Wants weekly tracking: yes':[]).join('\n');
       var a=document.createElement('a');a.className='link';a.textContent=to;a.href='mailto:'+to+'?subject='+encodeURIComponent('Foundash check: '+biz.value)+'&body='+encodeURIComponent(lines);
       // No address to save to yet, so hand the details to the visitor's own email app.
       if(!site.endpoint){location.href=a.href;finished('Almost done.',['Your email app should open with your details filled in. Press send there to finish. If nothing opened, email ',a,'.']);return}
       go.disabled=true;label.textContent='Sending...';
       // Sent as plain text, because Google's server can't answer the extra question browsers ask before sending JSON.
-      fetch(site.endpoint,{method:'POST',body:JSON.stringify({type:'request',business:biz.value,kind:kind.value,town:town.value,email:email.value,site:f.elements.site.value,weekly:!!weekly.checked,website:f.elements.website.value,page:location.pathname,from:site.from})})
+      fetch(site.endpoint,{method:'POST',body:JSON.stringify({type:'request',business:biz.value,kind:kind.value,town:online?'Online':town.value,email:email.value,site:f.elements.site.value,weekly:!!weekly.checked,website:f.elements.website.value,page:location.pathname,from:site.from})})
         .then(function(r){return r.json()}).then(function(r){if(!r.ok)throw new Error(r.error);finished('Got it.',["We'll email your result to "+email.value.trim()+'.'+(weekly.checked?" We'll also email you if weekly tracking opens for your website.":'')])})
         .catch(function(){go.disabled=false;label.textContent='Get my free check';fail("That didn't go through. Try again, or email us instead: ",null,a)});
     });

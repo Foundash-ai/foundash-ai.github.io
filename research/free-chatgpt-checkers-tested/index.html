@@ -103,18 +103,17 @@ figcaption{padding:14px 22px 18px;border-top:1px solid var(--line);font-size:14.
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* added on top of article.css for the page about the free checkers */
 article>ol{margin:14px 0 0;padding-left:1.35em;max-width:66ch;text-wrap:pretty}li::marker{font-variant-numeric:tabular-nums}
-.f-top{border-bottom:1px solid var(--line)}
-.duo{--c:var(--web)}
-.duo thead th{padding-right:13px}.duo thead th::before{display:none}
-.duo td{width:34%;vertical-align:top}.duo td+td,.duo thead th+th{padding-left:13px;padding-right:0}.duo th+td{padding-right:13px}
-.duo th[scope=row]{vertical-align:top}
-.duo .cells{width:calc(100% - 66px);vertical-align:top;margin-top:6px}.duo td b{width:66px;font-weight:500;vertical-align:top;white-space:nowrap}
-.duo .ref th[scope=row]{color:var(--t1);font-weight:500}
-.duo tbody.ref+tbody .grp th,.duo tbody+tbody .grp th{border-top:1px solid var(--line);padding-top:16px}
+/* one question, one answer per row */
+.pane:has(.ans){padding:8px 22px}
+.ans th[scope=row],.ans td{padding:12px 0;font-size:16px}.ans td{width:auto;color:var(--t3)}.ans td:last-child{width:128px;text-align:right}.ans td:nth-child(2){width:150px}
+.ans th[scope=row]{color:var(--t1)}
+.ans .yes td:nth-child(2){color:#e0a04f;font-weight:500}.ans .yes td:last-child{color:var(--t2)}
+.ans .real th,.ans .real td{padding:14px 0 18px;font-size:19px;letter-spacing:-.015em}.ans .real th{font-weight:500}
+.ans .grp th{padding:20px 0 6px!important}
+.ans tr:not(.grp)+tr>*{border-top:1px solid #ffffff0d}.ans .grp+tr>*{border-top:0}
 @media (max-width:620px){
- .duo td{width:31%}.duo .cells{display:grid;width:100%}.duo td b{display:block;width:auto;margin-top:4px;text-align:left}
- .duo td+td,.duo thead th+th{padding-left:8px}.duo th+td,.duo thead th{padding-right:8px}
- .duo th[scope=row]{white-space:normal;line-height:1.35}
+ .pane:has(.ans){padding:6px 16px}.ans th[scope=row],.ans td{font-size:15px}.ans .real th,.ans .real td{font-size:16.5px}
+ .ans td:nth-child(2){width:86px}.ans td:last-child{width:62px}.ans td span{display:none}
 }
 </style>
 </head>
@@ -129,21 +128,18 @@ article>ol{margin:14px 0 0;padding-left:1.35em;max-width:66ch;text-wrap:pretty}l
 <p class="small">We ran each checker once per dentist, and we picked two dentists we thought would be hard to get right. <a class="link" href="#limits">What to keep in mind</a></p>
 
 <figure>
-<div class="f-top"><h2>How many ChatGPT answers named each dentist</h2></div>
-<div class="pane"><table class="duo"><caption class="sr">How many ChatGPT answers named each dentist, on the ChatGPT website and in seven free checkers</caption>
-<thead><tr><td></td><th scope="col">First dentist</th><th scope="col">Second dentist</th></tr></thead>
-<tbody class="ref"><tr><th scope="row">ChatGPT website</th><td><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><b>29 of 30</b></td><td><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0 of 30</b></td></tr></tbody>
-<tbody><tr class="grp"><th colspan="3" scope="colgroup">It matched the website on both dentists.</th></tr>
-<tr><th scope="row"><a class="link" href="https://www.zarla.com/tools/ai-visibility-checker" target="_blank" rel="noopener noreferrer">Zarla</a></th><td><span class="cells" aria-hidden="true"><i class="on"></i></span><b>1 of 1</b></td><td><span class="cells" aria-hidden="true"><i></i></span><b class="zero">0 of 1</b></td></tr></tbody>
-<tbody><tr class="grp"><th colspan="3" scope="colgroup">It found the first dentist in one answer.</th></tr>
-<tr><th scope="row"><a class="link" href="https://mentionable.ai/en/free-tools/free-ai-visibility-check" target="_blank" rel="noopener noreferrer">Mentionable</a></th><td><span class="cells" aria-hidden="true"><i class="on"></i><i></i><i></i></span><b>1 of 3</b></td><td><span class="cells" aria-hidden="true"><i></i><i></i><i></i></span><b class="zero">0 of 3</b></td></tr></tbody>
-<tbody><tr class="grp"><th colspan="3" scope="colgroup">These didn't find the first dentist in any answer.</th></tr>
-<tr><th scope="row"><a class="link" href="https://mentioned-on.com/tools/chatgpt-visibility-checker" target="_blank" rel="noopener noreferrer">MentionedOn</a></th><td><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0 of 5</b></td><td><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b class="zero">0 of 5</b></td></tr>
-<tr><th scope="row"><a class="link" href="https://searchsignal.pro/" target="_blank" rel="noopener noreferrer">SearchSignal</a></th><td><span class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b class="zero">0 of 4</b></td><td><span class="cells" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><b>1 of 4</b></td></tr>
-<tr><th scope="row"><a class="link" href="https://leadlocalseo.com/chatgpt-visibility-checker/" target="_blank" rel="noopener noreferrer">Lead Local SEO</a></th><td><span class="cells" aria-hidden="true"><i></i><i></i><i></i></span><b class="zero">0 of 3</b></td><td><span class="cells" aria-hidden="true"><i></i><i></i><i></i></span><b class="zero">0 of 3</b></td></tr>
-<tr><th scope="row"><a class="link" href="https://quaryan.com/chatgpt-visibility-check/" target="_blank" rel="noopener noreferrer">Quaryan</a></th><td><span class="cells" aria-hidden="true"><i></i><i></i><i></i></span><b class="zero">0 of 3</b></td><td><span class="cells" aria-hidden="true"><i></i><i></i><i></i></span><b class="zero">0 of 3</b></td></tr>
-<tr><th scope="row"><a class="link" href="https://8ight.ai/check" target="_blank" rel="noopener noreferrer">8ight.ai</a></th><td><span class="cells" aria-hidden="true"><i></i></span><b class="zero">0 of 1</b></td><td><span class="cells" aria-hidden="true"><i></i></span><b class="zero">0 of 1</b></td></tr></tbody></table></div>
-<figcaption>Each square is one ChatGPT answer, and it's filled in if the answer named the dentist. We skipped questions that already had the dentist's name in them. The dentists didn't ask to be in a test, so we left their names out. You can download the <a class="link" href="counts.csv" download>counts</a>.</figcaption>
+<div class="f-top"><h2>Did ChatGPT name the first dentist?</h2></div>
+<div class="pane"><table class="ans"><caption class="sr">Whether ChatGPT named the first dentist, on the ChatGPT website and in seven free checkers</caption>
+<tbody class="real"><tr class="yes"><th scope="row">ChatGPT website</th><td>Yes</td><td>29 of 30<span> answers</span></td></tr></tbody>
+<tbody><tr class="grp"><th colspan="3" scope="colgroup">What the free checkers told us</th></tr>
+<tr class="yes"><th scope="row"><a class="link" href="https://www.zarla.com/tools/ai-visibility-checker" target="_blank" rel="noopener noreferrer">Zarla</a></th><td>Yes</td><td>1 of 1<span> answer</span></td></tr>
+<tr class="yes"><th scope="row"><a class="link" href="https://mentionable.ai/en/free-tools/free-ai-visibility-check" target="_blank" rel="noopener noreferrer">Mentionable</a></th><td>Sometimes</td><td>1 of 3<span> answers</span></td></tr>
+<tr><th scope="row"><a class="link" href="https://mentioned-on.com/tools/chatgpt-visibility-checker" target="_blank" rel="noopener noreferrer">MentionedOn</a></th><td>No</td><td>0 of 5<span> answers</span></td></tr>
+<tr><th scope="row"><a class="link" href="https://searchsignal.pro/" target="_blank" rel="noopener noreferrer">SearchSignal</a></th><td>No</td><td>0 of 4<span> answers</span></td></tr>
+<tr><th scope="row"><a class="link" href="https://leadlocalseo.com/chatgpt-visibility-checker/" target="_blank" rel="noopener noreferrer">Lead Local SEO</a></th><td>No</td><td>0 of 3<span> answers</span></td></tr>
+<tr><th scope="row"><a class="link" href="https://quaryan.com/chatgpt-visibility-check/" target="_blank" rel="noopener noreferrer">Quaryan</a></th><td>No</td><td>0 of 3<span> answers</span></td></tr>
+<tr><th scope="row"><a class="link" href="https://8ight.ai/check" target="_blank" rel="noopener noreferrer">8ight.ai</a></th><td>No</td><td>0 of 1<span> answer</span></td></tr></tbody></table></div>
+<figcaption>We skipped questions that already had the dentist's name in them. ChatGPT's website never named the second dentist, and SearchSignal was the only checker that did, in 1 of 4 answers. The dentists didn't ask to be in a test, so we left their names out. You can download the <a class="link" href="counts.csv" download>counts</a>.</figcaption>
 </figure>
 
 <h2>Check it yourself for free</h2>

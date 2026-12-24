@@ -154,7 +154,7 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
 <h1>AI visibility checker for ChatGPT</h1>
 <p class="lede">See how often ChatGPT recommends your business, and who it recommends instead. We ask the real ChatGPT website 10 times and email you the result.</p>
 <form class="ask" data-signup data-mailto="patricksmediastudio@gmail.com" novalidate>
-        <div class="say">Can you recommend <span data-an>a</span> <input name="kind" aria-label="What you do" placeholder="dentist" maxlength="60" autocomplete="off" autocapitalize="none" enterkeyhint="next"><span data-where> in <input name="town" aria-label="Your town" placeholder="Reston, VA" maxlength="60" autocomplete="off" enterkeyhint="next"></span>?</div>
+        <div class="say">Can you recommend <span data-an>a</span> <input name="kind" aria-label="What you do" placeholder="dentist" maxlength="80" autocomplete="off" autocapitalize="none" enterkeyhint="next"><span data-where> in <input name="town" aria-label="Your town" placeholder="Reston, VA" maxlength="60" autocomplete="off" enterkeyhint="next"></span>?</div>
         <div class="more"><div>
           <div class="pair">
             <label><span data-biz>Your business name</span><input name="biz" autocomplete="organization" maxlength="120" placeholder="e.g. Tarrow Dental" enterkeyhint="next"></label>
@@ -192,6 +192,7 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
 <li>Every other business it named, and how often.</li>
 <li>The websites ChatGPT showed as its sources.</li>
 <li>Up to three things to try next. We can't promise they'll get you named.</li>
+<li>We check again two weeks later, so you can compare the two.</li>
 </ul>
 
 <h2>How the check works</h2>
@@ -231,7 +232,8 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   var site=window.foundashSite||{}, params=new URLSearchParams(location.search);
   var EX=[['dentist','Reston, VA'],['hair salon','Nashville, TN'],['accountant','Austin, TX'],['dog groomer','Columbus, OH'],['roofer','Charlotte, NC']];
-  var article=function(w){return /^[aeiou]/i.test(w)?'an':'a'};
+  // SEO, HR and AI are said letter by letter: an SEO tool, an HR app, but a UX tool and a used car dealer.
+  var article=function(w){var f=w.split(' ')[0];return (/^[A-Z]{2,4}$/.test(f)?/^[AEFHILMNORSX]/.test(f):/^[aeiou]/i.test(w)&&!/^(uni[^mn]|us[ei]|eu|one\b)/i.test(w))?'an':'a'};
   var ruler=document.createElement('canvas').getContext('2d'), grows=window.CSS&&CSS.supports('field-sizing','content');
   $$('form[data-signup]').forEach(function(f,which){
     var kind=f.elements.kind, town=f.elements.town, biz=f.elements.biz, email=f.elements.email, weekly=f.elements.weekly||{}, an=$('[data-an]',f), err=$('.err',f), label=$('[data-label]',f), go=$('[type=submit]',f), picks=$$('.picks button:not([data-online])',f), net=$('[data-online]',f), online=false, done=f.nextElementSibling, touched=false;
@@ -249,12 +251,20 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
     if(params.get('for'))kind.value=params.get('for').replace(/[^a-z -]/gi,'').slice(0,40);
     f.addEventListener('input',function(){touched=true;err.hidden=true;sync();if(online?kind.value.trim().length>2:kind.value.trim()&&town.value.trim().length>2)open()});
     f.addEventListener('focusin',function(){touched=true});
+    // Enter, or "next" on a phone keyboard, goes to the next box. Only the last box sends.
+    [kind,town,biz,f.elements.site].forEach(function(i){i.addEventListener('keydown',function(e){
+      if(e.key!=='Enter'||e.isComposing||(!i.value.trim()&&i!==f.elements.site))return;
+      e.preventDefault();if(i===town||(i===kind&&online))open();
+      (i===kind?online?biz:town:i===town?biz:i===biz?f.elements.site:email).focus();
+    })});
     net.onclick=function(){touched=true;err.hidden=true;sellOnline(!online);sync();(kind.value?placed()?(open(),biz):town:kind).focus()};
     picks.forEach(function(p){p.onclick=function(){touched=true;err.hidden=true;if(online)sellOnline(false);kind.value=p.textContent.toLowerCase();sync();(town.value?(open(),biz):town).focus()}});
     // "Ask for weekly tracking" in the Price section comes back up here with the box ticked.
     if(which===0)$$('[data-weekly]').forEach(function(a){a.addEventListener('click',function(){
       if(f.hidden){f.hidden=false;f.style.display='';done.hidden=true;go.disabled=false}
       touched=true;weekly.checked=true;$('.weekly',f).hidden=false;open();if(matchMedia('(hover:hover)').matches)(kind.value?placed()?biz:town:kind).focus({preventScroll:true})})});
+    // At the top of the page "Get a free check" has nowhere to go, so it puts the cursor in the first empty box.
+    if(which===0)$$('.top .pill[href="#top"]').forEach(function(a){a.addEventListener('click',function(e){if(f.hidden||scrollY>200)return;e.preventDefault();(kind.value?placed()?biz:town:kind).focus()})});
     sync();if(document.fonts)document.fonts.ready.then(size);
     // Two rounds of examples, then it stays still. It stops the moment someone uses the box.
     if(!calm&&which===0){var i=0,t=setInterval(function(){
@@ -267,17 +277,17 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
     f.addEventListener('submit',function(e){
       e.preventDefault();err.hidden=true;
       if(!kind.value.trim())return fail(online?'Tell us what you sell, like a budgeting app.':'Tell us what you do, like dentist or hair salon.',kind);
-      if(!placed())return fail('Tell us your town, like Reston, VA.',town);
+      if(!placed())return fail('Tell us your town, like Reston, VA. If you sell online, pick "Online business".',town);
       if(!f.classList.contains('open')){open();setTimeout(function(){biz.focus()},calm?0:120);return}
       if(!biz.value.trim())return fail('Add your business name, so we know who to look for.',biz);
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))return fail('Add an email address, so we can send your result.',email);
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))return fail(email.value.trim()?'Check the email address. It needs an @ and an ending like .com.':'Add an email address, so we can send your result.',email);
       var to=f.dataset.mailto, lines=['Business: '+biz.value,'What we do: '+kind.value,'Town: '+(online?'Online':town.value),'Website: '+f.elements.site.value,'Email: '+email.value].concat(weekly.checked?'Wants weekly tracking: yes':[]).join('\n');
       var a=document.createElement('a');a.className='link';a.textContent=to;a.href='mailto:'+to+'?subject='+encodeURIComponent('Foundash check: '+biz.value)+'&body='+encodeURIComponent(lines);
       // No address to save to yet, so hand the details to the visitor's own email app.
       if(!site.endpoint){location.href=a.href;finished('Almost done.',['Your email app should open with your details filled in. Press send there to finish. If nothing opened, email ',a,'.']);return}
       go.disabled=true;label.textContent='Sending...';
       // Sent as plain text, because Google's server can't answer the extra question browsers ask before sending JSON.
-      fetch(site.endpoint,{method:'POST',body:JSON.stringify({type:'request',business:biz.value,kind:kind.value,town:online?'Online':town.value,email:email.value,site:f.elements.site.value,weekly:!!weekly.checked,website:f.elements.website.value,page:location.pathname,from:site.from})})
+      fetch(site.endpoint,{method:'POST',signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(30000):undefined,body:JSON.stringify({type:'request',business:biz.value,kind:kind.value,town:online?'Online':town.value,email:email.value,site:f.elements.site.value,weekly:!!weekly.checked,website:f.elements.website.value,page:location.pathname,from:site.from})})
         .then(function(r){return r.json()}).then(function(r){if(!r.ok)throw new Error(r.error);finished('Got it.',["We'll email your result to "+email.value.trim()+'.'+(weekly.checked?" We'll also email you if weekly tracking opens for your website.":'')])})
         .catch(function(){go.disabled=false;label.textContent='Get my free check';fail("That didn't go through. Try again, or email us instead: ",null,a)});
     });

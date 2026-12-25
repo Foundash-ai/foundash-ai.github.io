@@ -24,7 +24,7 @@
   }
 
   /** Headline of a result page. */
-  const head = (d) => `<h1><span>ChatGPT named</span> <span>${esc(d.business)}</span> <span>in ${d.namedIn} of ${d.asks} answers.</span></h1>`;
+  const head = (d) => `<h1>${(d.title || ['ChatGPT named', d.business, `in ${d.namedIn} of ${d.asks} answers.`]).map((s) => `<span>${esc(s)}</span>`).join(' ')}</h1>`;
 
   const ICONS = { go: 'M6 3.500 10.500 8 6 12.500', out: 'M6 3H3v10h10v-3M9 3h4v4M13 3 7.500 8.500' };
   const icon = (name) => `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
@@ -33,25 +33,35 @@
   // The four most named businesses get a line each. A color stays with its business everywhere on the page.
   const LINES = 4, ROWS = 7;
   const letter = (d, b) => { const n = b < 0 ? d.business : d.others[b].name; return esc((d.example && b >= 0 ? n.at(-1) : n.replace(/^the\s+/i, '').match(/[\p{L}\p{N}]/u)?.[0] ?? '?').toUpperCase()); };
-  const chip = (d, b) => `<i class="c-chip ${b < 0 ? 'you' : b < LINES ? 's' + b : ''}" aria-hidden="true">${letter(d, b)}</i>`;
+  // A business's own logo if the result has one, or its first letter. Logos are inside the result, so nothing loads from another website.
+  const LOGO = /^data:image\/(png|webp);base64,[\w+/=]+$/, hasLogos = (d) => d.others.some((o) => o.logo);
+  const chip = (d, b) => { const src = b < 0 ? d.logo : d.others[b].logo, own = LOGO.test(src); return `<i class="c-chip ${b < 0 ? 'you' : b < LINES ? 's' + b : ''}${own ? ' logo' : ''}" aria-hidden="true">${own ? `<img src="${src}" alt="">` : letter(d, b)}</i>`; };
   const nameOf = (d, b) => (b < 0 ? d.business : d.others[b].name);
 
   /** The line graph: how many times each business had been named after each answer. Sized to its box. */
   function graph(d, W, H) {
-    const N = d.asks, L = 38, R = 44, T = 14, B = 30, X = (i) => L + (i * (W - L - R)) / N, Y = (v) => T + ((N - v) * (H - T - B)) / N;
-    const step = N <= 5 ? 1 : N <= 12 ? 2 : 5, who = [...range(Math.min(LINES, d.others.length)), -1];
-    const at = who.map((b) => range(N + 1).map((n) => countIn(d, b, n)));
+    const logos = hasLogos(d), N = d.asks, who = [...range(Math.min(LINES, d.others.length)), -1], at = who.map((b) => range(N + 1).map((n) => countIn(d, b, n)));
+    // A logo sits where its line ends. Businesses with the same count stand next to each other, two in a row.
+    const rows = []; who.forEach((b, k) => { const r = logos && b >= 0 && rows.find((r) => r.n === at[k][N] && r.ks.length < 2); if (r) r.ks.push(k); else rows.push({ n: at[k][N], ks: [k] }); });
+    const pair = rows.some((r) => r.ks.length > 1), L = 38, R = logos ? (pair ? 85 : 52) : 44, T = logos ? 26 : 14, B = 30, X = (i) => L + (i * (W - L - R)) / N, Y = (v) => T + ((N - v) * (H - T - B)) / N;
+    const step = N <= 5 ? 1 : N <= 12 ? 2 : 5;
     // Businesses that are tied run side by side, so no line hides another.
-    const lift = (k, n) => (at[k][n] === 0 ? 0 : who.filter((_, m) => m > k && at[m][n] === at[k][n]).length * 3);
+    // On a real result each line keeps its own small distance all the way, so it never seems to move without being named.
+    const lift = (k, n) => (at[k][n] === 0 ? 0 : d.example ? who.filter((_, m) => m > k && at[m][n] === at[k][n]).length * 3 : who[k] < 0 ? 0 : (d.namedIn ? [8, 4, -4, -8] : [6, 2, -2, -6])[k]);
     const dots = who.map((b, k) => range(N + 1).map((n) => [X(n), Y(at[k][n]) - lift(k, n)]));
     const line = (p) => 'M' + p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
-    const ends = who.map((b, k) => ({ b, y: dots[k][N][1] })).sort((a, b) => b.y - a.y);
-    for (let k = 1; k < ends.length; k++) ends[k].y = Math.min(ends[k].y, ends[k - 1].y - 21);
+    const ends = rows.map((r) => ({ ks: r.ks, y: r.ks.reduce((s, k) => s + dots[k][N][1], 0) / r.ks.length })).sort((a, b) => b.y - a.y);
+    if (logos) {
+      // Rows that would touch make room evenly, so each stays as close to its line as it can.
+      const gap = 32, up = ends.reverse(), out = [];
+      up.forEach((e, i) => { out.push([e.y - i * gap, 1]); while (out.length > 1 && out.at(-2)[0] > out.at(-1)[0]) { const [z, m] = out.pop(), [y, n] = out.pop(); out.push([(y * n + z * m) / (n + m), n + m]); } });
+      out.flatMap(([z, n]) => range(n).map(() => z)).forEach((z, i) => { up[i].y = Math.max(z + i * gap, i ? up[i - 1].y + gap : 18); });
+    } else for (let k = 1; k < ends.length; k++) ends[k].y = Math.min(ends[k].y, ends[k - 1].y - 21);
     const ticks = range(Math.floor(N / step) + 1).map((k) => k * step);
     return { X, dots, who, html: `<svg class="c-grid" width="${W}" height="${H}" aria-hidden="true">${ticks.map((v) => `<path d="M${L} ${Y(v)}H${W - R}"${v ? '' : ' class="base"'}/><text x="12" y="${Y(v) + 4}">${v}</text>`).join('')}${range(N).map((n) => `<text x="${X(n + 1)}" y="${H - 7}" text-anchor="middle">${n + 1}</text>`).join('')}</svg>
       <svg class="c-lines" width="${W}" height="${H}" aria-hidden="true">${who.map((b, k) => `<path class="${b < 0 ? 'you' : 's' + b}" d="${line(dots[k])}"/>`).join('')}</svg>
       <svg class="c-hot" width="${W}" height="${H}" aria-hidden="true"></svg>
-      ${ends.map((e) => `<span class="c-end" style="left:${X(N) + 11}px;top:${e.y}px">${e.b < 0 ? '<i class="c-chip you wide" aria-hidden="true">You</i>' : chip(d, e.b)}</span>`).join('')}
+      ${ends.map((e) => `<span class="c-end" style="left:${X(N) + 11}px;top:${e.y}px">${e.ks.map((k) => (who[k] < 0 ? '<i class="c-chip you wide" aria-hidden="true">You</i>' : chip(d, who[k]))).join('')}</span>`).join('')}
       ${d.answers.map((a, n) => `<button type="button" class="c-col" data-col="${n}" style="left:${X(n + 0.5)}px;width:${X(1) - X(0)}px" aria-label="Answer ${n + 1} named ${esc(a.who.map((b) => nameOf(d, b)).join(', ') || 'no one')}. Read it."></button>`).join('')}` };
   }
 
@@ -129,7 +139,7 @@
     const read = `<div class="a-list" role="group" aria-label="The ${N} answers">${d.answers.map((a, i) => `<button type="button" data-i="${i}" class="${a.who.includes(-1) ? 'k-hit' : ''}"><span>Answer ${i + 1}</span><i>${a.who.includes(-1) ? 'You, ' + place(a.who.indexOf(-1) + 1) : a.who.length + ' named'}</i></button>`).join('')}</div><div class="ans">${d.answers.map((a, i) => answer(d, a, i)).join('')}</div>`;
     const sites = `<header><h3>Websites it used</h3><p>ChatGPT hides some of its sources, so this list can miss a few.</p></header>${d.sites.length ? `<table><thead><tr><th scope="col">Website</th><th scope="col">Answers that used it</th><th scope="col">Used in</th></tr></thead><tbody>${d.sites.map((s, k) => `<tr><th scope="row">${link(s)}</th><td>${d.answers.map((a, i) => (a.sites.includes(k) ? `<button type="button" data-i="${i}" aria-label="Read answer ${i + 1}">${i + 1}</button>` : '')).join('')}</td><td class="num">${s.n}<small> of ${N}</small></td></tr>`).join('')}</tbody></table>` : '<p class="a-none">The answers didn\'t show any websites.</p>'}${mine}`;
     const todo = `<header><h3>Next steps</h3></header>${steps(d, 'st')}`;
-    return `<div class="app${d.example ? '' : ' k-real'}" data-app><div class="a-in">
+    return `<div class="app${d.example ? '' : ' k-real'}${hasLogos(d) ? ' k-logos' : ''}" data-app><div class="a-in">
       <div class="a-top">${chip(d, -1)}<h2>${esc(d.business)}</h2><p>${d.example ? '<span>Example check</span>' : ''}<span>ChatGPT</span><span>${day(d.checkedAt)}</span></p></div>
       <div class="a-tabs" role="tablist" aria-label="Your result">${tabs.map(([id, name, n], k) => `<button type="button" role="tab" id="t-${id}" aria-controls="p-${id}" aria-selected="${!k}"${k ? ' tabindex="-1"' : ''} data-tab="${id}">${name}${n === '' ? '' : `<i class="num">${n}</i>`}</button>`).join('')}</div>
       ${pane('over', over)}${pane('answers', read)}${pane('sites', sites)}${d.steps.length ? pane('steps', todo) : ''}</div>
@@ -160,7 +170,7 @@
       pop.innerHTML = `<p>Answer ${i + 1}</p><ol>${a.who.map((b, k) => `<li><span class="num">${k + 1}</span>${chip(d, b)}<b>${esc(nameOf(d, b))}</b></li>`).join('')}</ol>${a.who.includes(-1) ? '' : '<p class="no">Didn\'t name you</p>'}${touch ? `<button type="button" data-read="${i}">Read the answer${icon('go')}</button>` : '<p class="no">Click to read it</p>'}`;
       pop.hidden = false; light(i);
       const o = box.getBoundingClientRect(), p = plot.getBoundingClientRect(), w = pop.offsetWidth, at = p.left - o.left + x;
-      pop.style.left = `${Math.max(8, Math.min(o.width - w - 8, at + 16 + w < p.right - o.left + 60 ? at + 16 : at - w - 16))}px`; pop.style.top = `${p.top - o.top + 6}px`;
+      pop.style.left = `${Math.max(8, Math.min(o.width - w - 8, at + 16 + w < (hasLogos(d) ? p.left - o.left + g.X(d.asks) + 6 : p.right - o.left + 60) ? at + 16 : at - w - 16))}px`; pop.style.top = `${p.top - o.top + 6}px`;
     }
     tabs.forEach((t, k) => { t.onclick = () => tab(t.dataset.tab); t.onkeydown = (e) => { const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (s) { e.preventDefault(); tab(tabs[(k + s + tabs.length) % tabs.length].dataset.tab, true); } }; });
     box.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });

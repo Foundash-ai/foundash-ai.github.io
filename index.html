@@ -561,6 +561,8 @@ h4,q{margin:0}
       if(on&&picks.some(function(p){return p.textContent.toLowerCase()===kind.value.trim().toLowerCase()}))kind.value='';
     }
     function open(){f.classList.add('open');label.textContent='Get my free check'}
+    // People from Peerlist make apps, and apps have no town.
+    if(/^peerlist/.test(site.from||''))sellOnline(true);
     if(params.get('for'))kind.value=params.get('for').replace(/[^a-z -]/gi,'').slice(0,40);
     f.addEventListener('input',function(){touched=true;err.hidden=true;sync();if(online?kind.value.trim().length>2:kind.value.trim()&&town.value.trim().length>2)open()});
     f.addEventListener('focusin',function(){touched=true});
@@ -581,7 +583,7 @@ h4,q{margin:0}
     sync();if(document.fonts)document.fonts.ready.then(size);
     // Two rounds of examples, then it stays still. It stops the moment someone uses the box.
     if(!calm&&which===0){var i=0,t=setInterval(function(){
-      if(touched||kind.value||++i>EX.length*2){clearInterval(t);return}
+      if(touched||online||kind.value||++i>EX.length*2){clearInterval(t);return}
       kind.classList.add('fade');town.classList.add('fade');
       setTimeout(function(){if(!touched){kind.placeholder=EX[i%5][0];town.placeholder=EX[i%5][1];sync()}kind.classList.remove('fade');town.classList.remove('fade')},300);
     },3200)}

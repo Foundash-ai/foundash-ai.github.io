@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is Cloudflare blocking AI crawlers from my website? | Foundash</title>
-<meta name="description" content="Cloudflare can block AI search, agents and training separately. Where the setting is, whether it is on by default, and how to test your site.">
+<meta name="description" content="Cloudflare can block AI search, agents and training separately. How to find the setting and test your site.">
 <link rel="canonical" href="https://getfoundash.com/cloudflare-ai-crawlers/">
 <meta property="og:url" content="https://getfoundash.com/cloudflare-ai-crawlers/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Is Cloudflare blocking AI crawlers from my website? | Foundash">
-<meta property="og:description" content="Cloudflare can block AI search, agents and training separately. Where the setting is, whether it is on by default, and how to test your site.">
+<meta property="og:description" content="Cloudflare can block AI search, agents and training separately. How to find the setting and test your site.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://getfoundash.com/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
@@ -65,33 +65,33 @@
   <p style="margin:0 0 28px;font-size:0.9rem"><a href="/" style="color:var(--fog);text-decoration:none">&larr; Foundash home</a></p>
   <article>
   <h1>Is Cloudflare blocking AI crawlers from my website?</h1>
-  <p class="byline">Foundash. <time datetime="2026-11-18">18 November 2026</time>. Checked against Cloudflare's documentation.</p>
-  <p><strong>It can. Cloudflare has a setting called "AI Crawler and Agent access policies" that can block AI search, AI agents and AI training separately. You'll find it in your Cloudflare dashboard under Security &gt; Settings.</strong> A one-line test from your computer shows whether it's blocking you right now.</p>
+  <p class="byline">Foundash. <time datetime="2026-11-18">November 18, 2026</time>. Checked against Cloudflare's documentation.</p>
+  <p><strong>Maybe. Cloudflare has a setting called "AI Crawler and Agent access policies" that can block AI search, AI agents and AI training separately. You'll find it in your Cloudflare dashboard under Security &gt; Settings.</strong> A one-line test from your computer shows whether it's blocking you right now.</p>
 
   <h2>What the setting does</h2>
   <p>Cloudflare sorts AI traffic into three kinds, and you choose what happens to each (<a href="https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/">Cloudflare's documentation</a>):</p>
   <ul>
-    <li>Search: crawlers that collect your pages to answer questions about them later.</li>
-    <li>Agent: tools acting for a person in real time, such as ChatGPT fetching a page someone asked about.</li>
-    <li>Training: crawlers taking your pages to train a model.</li>
+    <li>Search crawlers collect your pages to answer questions about them later.</li>
+    <li>Agents act for a person in real time, like ChatGPT fetching a page someone asked about.</li>
+    <li>Training crawlers take your pages to train a model.</li>
   </ul>
   <p>For each one you can block it, block it only on pages with ads, or allow it. For Training there is also a "Disallow" option, which asks crawlers to stay away through your robots.txt.</p>
-  <p>If Search or Agent is set to block, assistants like ChatGPT and Perplexity can't read your pages when a customer asks about you. Blocking only Training does not stop them recommending you.</p>
+  <p>If Search or Agent is set to block, assistants like ChatGPT and Perplexity can't read your pages when a customer asks about you. If you only block Training, they can still recommend you.</p>
 
   <h2>Is it on by default?</h2>
-  <p>Cloudflare's documentation says new domains allow all three by default (read 18 November 2026). But a setting someone chose earlier stays in place.</p>
+  <p>Cloudflare's documentation says new domains allow all three by default (read November 18, 2026). But a setting someone chose earlier stays in place.</p>
   <p>It happened to us. In August 2026 our own site on Cloudflare answered GPTBot, ClaudeBot and PerplexityBot with a 403, and its robots.txt told eight AI crawlers to stay out. Nobody here wrote either rule. They came from a Cloudflare setting on the account (<a href="/research/">the full story</a>).</p>
 
   <h2>How to check</h2>
   <ol>
     <li>In the Cloudflare dashboard, open your domain and go to Security &gt; Settings. Filter by "Bot traffic" and open "AI Crawler and Agent access policies". Check the action for Search, Agent and Training.</li>
-    <li>Test your site from outside with ChatGPT's real crawler names (see <a href="/check-chatgpt-access/">How to check if your website is blocking ChatGPT</a>). Cloudflare applies these policies to requests that match a bot's name, not only to verified bots, so the test shows what the setting does.</li>
+    <li>Test your site from outside with ChatGPT's real crawler names (see <a href="/check-chatgpt-access/">How to check if your website is blocking ChatGPT</a>). Cloudflare applies these policies to any request with a bot's name, verified or not, so the test shows what the setting does.</li>
     <li>Open <code>yoursite.com/robots.txt</code> and look for a section Cloudflare added, often with a <code>Content-Signal</code> line. Cloudflare's managed robots.txt refuses training crawlers and leaves search crawlers alone (N&amp;D Co. found this in its November 2026 study).</li>
   </ol>
 
   <h2>How common is this?</h2>
   <ul>
-    <li>Cloudflare's managed robots.txt is behind most robots.txt blocks on small business sites. A study of 4,564 small business websites found 105 of the 154 sites blocking an AI crawler used it (<a href="https://ndcompany.in/blogs/ai-crawler-blocking-study">N&amp;D Co., November 2026</a>).</li>
+    <li>A study of 4,564 small business websites found 105 of the 154 sites blocking an AI crawler used Cloudflare's managed robots.txt (<a href="https://ndcompany.in/blogs/ai-crawler-blocking-study">N&amp;D Co., November 2026</a>).</li>
     <li>A study of 3,693 small business websites found 5.8% showed its crawler a bot check instead of the homepage, Cloudflare's for 3.0% (<a href="https://www.preferly.ai/research/ai-crawler-study">Preferly, October 2026</a>).</li>
     <li>In our own check of 293 local business websites, 4 of the 12 sites that refused an AI crawler without any robots.txt rule were behind Cloudflare. The rest ran on five other setups (<a href="/research/">Foundash research, August 2026</a>).</li>
   </ul>
@@ -100,10 +100,10 @@
   <p>Bot protection and custom security rules can challenge or block automated visitors in general, AI crawlers included. If the AI policy looks right but the test in step 2 still shows a 403, look there next.</p>
 
   <h2>Does ChatGPT recommend your business?</h2>
-  <p>Being readable is the first step. Whether ChatGPT names your business when a customer asks is a different question. We check that too, and the first check is free: <a href="/#start">get a free check</a>.</p>
+  <p>Even if ChatGPT can read your site, it might not name you when a customer asks. We check that too, and the first check is free: <a href="/#start">get a free check</a>.</p>
 
   <div class="sources">
-    <p>Sources: <a href="https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/">Cloudflare, AI Crawler and Agent access policies</a> (read 18 November 2026). <a href="https://ndcompany.in/blogs/ai-crawler-blocking-study">N&amp;D Co., How many small business websites block AI crawlers? A study of 4,564 sites</a>, 14 November 2026. <a href="https://www.preferly.ai/research/ai-crawler-study">Preferly, How many small business websites block AI crawlers?</a>, 22 October 2026. <a href="/research/">Foundash research</a>.</p>
+    <p>Sources: <a href="https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/">Cloudflare, AI Crawler and Agent access policies</a> (read November 18, 2026). <a href="https://ndcompany.in/blogs/ai-crawler-blocking-study">N&amp;D Co., How many small business websites block AI crawlers? A study of 4,564 sites</a>, November 14, 2026. <a href="https://www.preferly.ai/research/ai-crawler-study">Preferly, How many small business websites block AI crawlers?</a>, October 22, 2026. <a href="/research/">Foundash research</a>.</p>
   </div>
 
   </article>

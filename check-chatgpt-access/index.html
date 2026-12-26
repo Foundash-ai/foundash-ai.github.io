@@ -65,17 +65,17 @@
   <p style="margin:0 0 28px;font-size:0.9rem"><a href="/" style="color:var(--fog);text-decoration:none">&larr; Foundash home</a></p>
   <article>
   <h1>How to check if your website is blocking ChatGPT</h1>
-  <p class="byline">Foundash. <time datetime="2026-11-18">18 November 2026</time>. Checked against OpenAI's crawler documentation.</p>
+  <p class="byline">Foundash. <time datetime="2026-11-18">November 18, 2026</time>. Checked against OpenAI's crawler documentation.</p>
   <p><strong>Ask your server for your homepage the way ChatGPT does, and see what comes back. A 200 means ChatGPT can read the page. A 403 or 429 means something is turning it away.</strong> Then check your robots.txt, your noindex setting and your CDN or security plugin, because each of them can block ChatGPT on its own.</p>
 
-  <h2>Which ChatGPT visitor matters</h2>
+  <h2>Which ChatGPT visitors to let in</h2>
   <p>OpenAI sends three different visitors, and they do different jobs (<a href="https://platform.openai.com/docs/bots">OpenAI's crawler documentation</a>):</p>
   <ul>
     <li><code>OAI-SearchBot</code> finds pages for ChatGPT's search answers. OpenAI says sites that block it "will not be shown in ChatGPT search answers".</li>
     <li><code>ChatGPT-User</code> fetches a page when a person asks ChatGPT about it. Because a person started the request, OpenAI says robots.txt rules may not apply to it.</li>
-    <li><code>GPTBot</code> collects pages that may be used to train OpenAI's models. Blocking it opts you out of training. It does not hide you from ChatGPT's answers.</li>
+    <li><code>GPTBot</code> collects pages that may be used to train OpenAI's models. You can block it and still show up in ChatGPT's answers.</li>
   </ul>
-  <p>If you want ChatGPT to be able to recommend you, the two that matter are <code>OAI-SearchBot</code> and <code>ChatGPT-User</code>.</p>
+  <p>If you want ChatGPT to be able to recommend you, let in <code>OAI-SearchBot</code> and <code>ChatGPT-User</code>.</p>
 
   <h2>1. Test what your server returns</h2>
   <p>Run these in Terminal on a Mac, with your own address at the end. On Windows, use Command Prompt, type <code>curl.exe</code> instead of <code>curl</code>, and replace <code>/dev/null</code> with <code>NUL</code>.</p>
@@ -87,18 +87,18 @@
   <pre><code>curl -s -o /dev/null -w "%{http_code}\n" https://yoursite.com/</code></pre>
   <p>How to read the result:</p>
   <ul>
-    <li>200 for all three: nothing at your server is turning ChatGPT away.</li>
-    <li>403 or 429 for ChatGPT, but 200 for the control: something is refusing ChatGPT specifically.</li>
-    <li>403 for all three: a general bot rule, which is probably keeping Google out too.</li>
+    <li>If all three are 200, nothing at your server turns ChatGPT away.</li>
+    <li>If ChatGPT gets a 403 or 429 and the control gets a 200, something is refusing ChatGPT.</li>
+    <li>If all three are 403, it's a general bot rule and probably keeps Google out too.</li>
   </ul>
-  <p>Use the full strings above, which are what OpenAI's crawlers send, not just the short name. A rule that checks the whole string can treat a shortened name differently.</p>
-  <p>One limit: the real crawlers come from OpenAI's own addresses, which OpenAI publishes. A firewall that checks addresses can treat your test differently from a real visit. Cloudflare's AI crawler settings apply to "matching unverified bots" as well (<a href="https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/">Cloudflare's documentation</a>), so for those settings this test is a fair one.</p>
+  <p>Use the full strings above, because that's what OpenAI's crawlers send. A rule that checks the whole string can treat a shortened name differently.</p>
+  <p>The real crawlers come from OpenAI's own addresses, which OpenAI publishes, so a firewall that checks addresses can treat your test differently. Cloudflare's AI crawler settings apply to "matching unverified bots" as well (<a href="https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/">Cloudflare's documentation</a>), so for those settings this test is a fair one.</p>
 
   <h2>2. Read your robots.txt</h2>
   <p>Open <code>yoursite.com/robots.txt</code> and look for groups that name <code>OAI-SearchBot</code>, <code>ChatGPT-User</code> or <code>GPTBot</code>, or a <code>User-agent: *</code> group with <code>Disallow: /</code>.</p>
   <ul>
-    <li>Only <code>GPTBot</code> refused: you have opted out of training, and ChatGPT can still read your pages when someone asks.</li>
-    <li><code>OAI-SearchBot</code> refused: ChatGPT's search answers will not show your site.</li>
+    <li>If only <code>GPTBot</code> is refused, you've opted out of training, and ChatGPT can still read your pages when someone asks.</li>
+    <li>If <code>OAI-SearchBot</code> is refused, ChatGPT's search won't show your site.</li>
   </ul>
   <p>In our check of 293 local business websites, 14 of the 15 that refused an AI crawler in robots.txt refused only the training crawlers (<a href="/research/">Foundash research, August 2026</a>).</p>
 
@@ -113,18 +113,18 @@
   <p><a href="https://wordpress.org/plugins/foundash-ai-access-check/">Foundash AI Crawler Check</a> runs steps 1 to 3 from your dashboard and shows the code each crawler got. It runs from your own server, so it can miss a block at an outside CDN. The terminal test above runs from outside.</p>
 
   <h2>Why can't ChatGPT read my website?</h2>
-  <p>Usually one of three things: your server or CDN refuses its crawler with a 403 or 429, your robots.txt blocks <code>OAI-SearchBot</code>, or your pages carry a noindex tag. The checks above find all three.</p>
+  <p>Usually your server or CDN refuses its crawler with a 403 or 429, your robots.txt blocks <code>OAI-SearchBot</code>, or your pages have a noindex tag. The steps above check for each one.</p>
 
   <h2>How do I know if my WordPress site is blocking GPTBot?</h2>
   <p>Run the test from step 1 with GPTBot's name, and look for a <code>GPTBot</code> group in your robots.txt:</p>
   <pre><code>curl -s -o /dev/null -w "%{http_code}\n" -A "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.4; +https://openai.com/gptbot" https://yoursite.com/</code></pre>
-  <p>Remember that blocking GPTBot only opts you out of training. To check whether ChatGPT can recommend you, test <code>OAI-SearchBot</code> and <code>ChatGPT-User</code>.</p>
+  <p>Blocking GPTBot only opts you out of training. To see if ChatGPT can recommend you, test <code>OAI-SearchBot</code> and <code>ChatGPT-User</code>.</p>
 
   <h2>Does ChatGPT recommend your business?</h2>
-  <p>These checks tell you whether ChatGPT can read your site. Whether it names your business when a customer asks is a different question. We check that too, and the first check is free: <a href="/#start">get a free check</a>.</p>
+  <p>ChatGPT can read your site and still not name you when a customer asks. We check that too, and the first check is free: <a href="/#start">get a free check</a>.</p>
 
   <div class="sources">
-    <p>Sources: <a href="https://platform.openai.com/docs/bots">OpenAI, Overview of OpenAI Crawlers</a> (read 18 November 2026). <a href="https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/">Cloudflare, AI Crawler and Agent access policies</a> (read 18 November 2026). <a href="/research/">Foundash, 293 local business websites, August 2026</a>.</p>
+    <p>Sources: <a href="https://platform.openai.com/docs/bots">OpenAI, Overview of OpenAI Crawlers</a> (read November 18, 2026). <a href="https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/">Cloudflare, AI Crawler and Agent access policies</a> (read November 18, 2026). <a href="/research/">Foundash, 293 local business websites, August 2026</a>.</p>
   </div>
 
   </article>

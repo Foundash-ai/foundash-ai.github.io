@@ -65,8 +65,8 @@
   <p style="margin:0 0 28px;font-size:0.9rem"><a href="/" style="color:var(--fog);text-decoration:none">&larr; Foundash home</a></p>
   <article>
   <h1>How many small business websites block AI crawlers?</h1>
-  <p class="byline">Foundash. <time datetime="2026-11-18">18 November 2026</time>. 293 local business websites in Fairfax, Loudoun and Arlington, Virginia, checked in August 2026.</p>
-  <p><strong>About 1 in 16 in our check. 18 of 293 local business websites refused an AI crawler while letting browsers and Google in, and 12 of those 18 had no rule anywhere saying to block AI.</strong> The owners most likely never chose it.</p>
+  <p class="byline">Foundash. <time datetime="2026-11-18">November 18, 2026</time>. 293 local business websites in Fairfax, Loudoun and Arlington, Virginia, checked in August 2026.</p>
+  <p><strong>About 1 in 16 in our check. 18 of 293 local business websites refused an AI crawler while letting browsers and Google in, and 12 of those 18 had no rule anywhere saying to block AI.</strong> The owners probably didn't choose it.</p>
 
   <h2>The numbers</h2>
   <div class="table"><table>
@@ -80,9 +80,9 @@
   </table></div>
   <p>Of the 18 server refusals, 11 answered with a 403. The other 7 answered with a 429 ("too many requests") that held on every re-test, while a browser got a normal page from the same address moments later.</p>
 
-  <h2>What it means for a business</h2>
-  <p>A training block (GPTBot, ClaudeBot, PerplexityBot) is usually a choice, and it does not stop an assistant recommending you.</p>
-  <p>A server refusal with no rule behind it is different. Something between the crawler and the site turns it away, usually without the owner seeing it: a CDN, a host's bot protection or a security plugin. The 12 sites like that ran on six different setups: 4 behind Cloudflare, 3 on nginx (all three identifying as WP Engine), 2 on LiteSpeed, 1 on Apache, 1 behind a CDN calling itself "hcdn", and 1 that sent no server name at all.</p>
+  <h2>Did the owners choose it?</h2>
+  <p>Sites that block training (GPTBot, ClaudeBot, PerplexityBot) usually chose to, and assistants can still recommend them.</p>
+  <p>When a site has no rule but still refuses, something in between is turning the crawler away (a CDN, a host's bot protection or a security plugin), usually without the owner seeing it. The 12 sites like that ran on six different setups: 4 behind Cloudflare, 3 on nginx (all three identifying as WP Engine), 2 on LiteSpeed, 1 on Apache, 1 behind a CDN calling itself "hcdn", and 1 that sent no server name at all.</p>
 
   <h2>How this compares with other studies</h2>
   <div class="table"><table>
@@ -93,7 +93,7 @@
       <tr><td><a href="/research/">Foundash</a>, Aug 2026</td><td>293 in Northern Virginia</td><td>the server's answer to each AI crawler by name, against a browser, Googlebot, an unknown visitor and curl</td><td>18 refused an AI crawler specifically, 12 with no robots.txt rule</td></tr>
     </tbody>
   </table></div>
-  <p>The other two studies are much larger, and their robots.txt numbers are the better guide to how often businesses opt out on purpose. Ours answers a narrower question: how often a site turns an AI crawler away while letting everyone else in. Because each refusal is tested against those controls, it is aimed at AI crawlers specifically.</p>
+  <p>The other two studies are much bigger, so use their robots.txt numbers for how often businesses opt out on purpose. We counted how often a site turns an AI crawler away and lets everyone else in, so those blocks are aimed at AI crawlers.</p>
   <p>Our robots.txt rate (5.1%) is higher than theirs, partly because six dental practices in our sample share the same file.</p>
 
   <h2>Check your own site</h2>
@@ -103,7 +103,7 @@
   <p>We took 310 business websites from OpenStreetMap across Fairfax, Loudoun and Arlington: dentists, hairdressers, car repair, vets, HVAC, plumbers and roofers. 293 answered. Each site was requested with each crawler's real user agent string, with a normal browser, Googlebot, an unknown visitor and curl as controls. Every refusal was re-tested one request at a time, three seconds apart. The full method, and the mistakes we made along the way, are in <a href="/research/">the research write-up</a>.</p>
 
   <div class="sources">
-    <p>Sources: <a href="/research/">Foundash research</a>. <a href="https://ndcompany.in/blogs/ai-crawler-blocking-study">N&amp;D Co., How many small business websites block AI crawlers? A study of 4,564 sites</a>, 14 November 2026. <a href="https://www.preferly.ai/research/ai-crawler-study">Preferly, How many small business websites block AI crawlers?</a>, 22 October 2026. Both read 18 November 2026.</p>
+    <p>Sources: <a href="/research/">Foundash research</a>. <a href="https://ndcompany.in/blogs/ai-crawler-blocking-study">N&amp;D Co., How many small business websites block AI crawlers? A study of 4,564 sites</a>, November 14, 2026. <a href="https://www.preferly.ai/research/ai-crawler-study">Preferly, How many small business websites block AI crawlers?</a>, October 22, 2026. Both read November 18, 2026.</p>
   </div>
 
   </article>

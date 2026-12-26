@@ -108,6 +108,7 @@ input{font:inherit;letter-spacing:inherit;color:inherit;caret-color:var(--t1)}in
 .ask:focus-within{background:linear-gradient(#1e263af5,#111727f7) padding-box,linear-gradient(#ffffff80,#ffffff33 45%,#ffffff24) border-box}
 .say{display:block;padding:19px 20px 15px;font-size:clamp(18px,1.6vw,21px);line-height:1.6;letter-spacing:-.018em;color:#e9edf5}
 .say input{field-sizing:content;min-width:3ch;max-width:100%;padding:0 2px 1px;margin:0 1px;border:0;border-bottom:1px solid #ffffff4d;border-radius:0;background:none;color:#fff;transition:border-color .15s}
+.say .nb{white-space:nowrap}.say .nb input{max-width:calc(100% - .7em)}
 .say input:hover{border-color:#ffffff8a}
 .say input:focus{outline:0;border-color:#fff}
 .say input::placeholder{color:#97a3ba;transition:color .3s}
@@ -154,14 +155,14 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
 <h1>AI visibility checker for ChatGPT</h1>
 <p class="lede">See how often ChatGPT recommends your business, and who it recommends instead. We ask the real ChatGPT website 10 times and email you the result.</p>
 <form class="ask" data-signup data-mailto="patricksmediastudio@gmail.com" novalidate>
-        <div class="say">Can you recommend <span data-an>a</span> <input name="kind" aria-label="What you do" placeholder="dentist" maxlength="80" autocomplete="off" autocapitalize="none" enterkeyhint="next"><span data-where> in <input name="town" aria-label="Your town" placeholder="Reston, VA" maxlength="60" autocomplete="off" enterkeyhint="next"></span>?</div>
+        <div class="say">Can you recommend <span data-an>a</span> <span class="nb"><input name="kind" aria-label="What you do" placeholder="dentist" maxlength="80" autocomplete="off" autocapitalize="none" enterkeyhint="next"><span data-q hidden>?</span></span><span data-where> in <span class="nb"><input name="town" aria-label="Your town" placeholder="Reston, VA" maxlength="60" autocomplete="off" enterkeyhint="next">?</span></span></div>
         <div class="more"><div>
           <div class="pair">
             <label><span data-biz>Your business name</span><input name="biz" autocomplete="organization" maxlength="120" placeholder="e.g. Tarrow Dental" enterkeyhint="next"></label>
             <label>Your website (optional)<input name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="yourbusiness.com" enterkeyhint="next"></label>
             <label>Where to send the result<input name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@yourbusiness.com" enterkeyhint="send"></label>
           </div>
-          <p class="fineprint">We use these to run your check and email you the result. <a class="link" href="/privacy/">Privacy</a></p>
+          <p class="fineprint">We use these to run your check and email you the result, usually within 24 hours. No card needed. <a class="link" href="/privacy/">Privacy</a></p>
         </div></div>
         <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="err" role="alert" hidden></p>
@@ -242,9 +243,9 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
     function placed(){return online||town.value.trim()}
     // People who sell online have no town, so the question drops it and the request says Online.
     function sellOnline(on){
-      online=on;net.setAttribute('aria-pressed',on);$('[data-where]',f).hidden=on;
-      kind.placeholder=on?'budgeting app':EX[0][0];kind.setAttribute('aria-label',on?'What you sell':'What you do');
-      $('[data-biz]',f).textContent=on?'Your product or business name':'Your business name';biz.placeholder=on?'e.g. Tarrow Budget':'e.g. Tarrow Dental';
+      online=on;net.setAttribute('aria-pressed',on);$('[data-where]',f).hidden=on;$('[data-q]',f).hidden=!on;
+      kind.placeholder=on?'budgeting app for couples':EX[0][0];kind.setAttribute('aria-label',on?'What you sell':'What you do');
+      $('[data-biz]',f).textContent=on?'Your product or business name':'Your business name';biz.placeholder=on?'e.g. Dollar Duet':'e.g. Tarrow Dental';
       if(on&&picks.some(function(p){return p.textContent.toLowerCase()===kind.value.trim().toLowerCase()}))kind.value='';
     }
     function open(){f.classList.add('open');label.textContent='Get my free check'}
@@ -276,10 +277,10 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
     function finished(title,nodes){done.textContent='';var b=document.createElement('b');b.textContent=title;done.appendChild(b);nodes.forEach(function(n){done.append(n)});f.hidden=true;f.style.display='none';done.hidden=false;done.focus()}
     f.addEventListener('submit',function(e){
       e.preventDefault();err.hidden=true;
-      if(!kind.value.trim())return fail(online?'Tell us what you sell, like a budgeting app.':'Tell us what you do, like dentist or hair salon.',kind);
+      if(!kind.value.trim())return fail(online?'Tell us what you sell, like a budgeting app for couples.':'Tell us what you do, like dentist or hair salon.',kind);
       if(!placed())return fail('Tell us your town, like Reston, VA. If you sell online, pick "Online business".',town);
       if(!f.classList.contains('open')){open();setTimeout(function(){biz.focus()},calm?0:120);return}
-      if(!biz.value.trim())return fail('Add your business name, so we know who to look for.',biz);
+      if(!biz.value.trim())return fail(online?'Add the name of your app or business, so we know who to look for.':'Add your business name, so we know who to look for.',biz);
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))return fail(email.value.trim()?'Check the email address. It needs an @ and an ending like .com.':'Add an email address, so we can send your result.',email);
       var to=f.dataset.mailto, lines=['Business: '+biz.value,'What we do: '+kind.value,'Town: '+(online?'Online':town.value),'Website: '+f.elements.site.value,'Email: '+email.value].concat(weekly.checked?'Wants weekly tracking: yes':[]).join('\n');
       var a=document.createElement('a');a.className='link';a.textContent=to;a.href='mailto:'+to+'?subject='+encodeURIComponent('Foundash check: '+biz.value)+'&body='+encodeURIComponent(lines);

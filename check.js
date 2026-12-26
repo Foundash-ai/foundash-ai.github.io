@@ -48,7 +48,7 @@
     // Businesses that are tied run side by side, so no line hides another.
     // On a real result each line keeps its own small distance all the way, so it never seems to move without being named.
     const lift = (k, n) => (at[k][n] === 0 ? 0 : d.example ? who.filter((_, m) => m > k && at[m][n] === at[k][n]).length * 3 : who[k] < 0 ? 0 : (d.namedIn ? [8, 4, -4, -8] : [6, 2, -2, -6])[k]);
-    const dots = who.map((b, k) => range(N + 1).map((n) => [X(n), Y(at[k][n]) - lift(k, n)]));
+    const dots = who.map((b, k) => { let up = Infinity; return range(N + 1).map((n) => [X(n), (up = Math.min(up, Y(at[k][n]) - lift(k, n)))]); });
     const line = (p) => 'M' + p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
     const ends = rows.map((r) => ({ ks: r.ks, y: r.ks.reduce((s, k) => s + dots[k][N][1], 0) / r.ks.length })).sort((a, b) => b.y - a.y);
     if (logos) {
@@ -88,16 +88,16 @@
         <p class="n-note" role="status" data-line-here>${esc(say(p.sites[start]))}</p>`;
     },
     // What the owner's homepage says and doesn't, with a line to start from.
-    page: (d, p) => `<div class="p-page"><p class="p-cap">Your homepage on ${day(p.opened + 'T17:00:00Z')}</p><ul>${p.rows.map(([w, on]) => `<li class="${on ? 'yes' : 'no'}"><b>${esc(upper(w))}</b><span>${on ? 'Mentioned' : 'Not mentioned'}</span></li>`).join('')}</ul>
+    page: (d, p) => `<div class="p-page"><p class="p-cap">Your ${esc(p.where || 'homepage')} on ${day(p.opened + 'T17:00:00Z')}</p><ul>${p.rows.map(([w, on]) => `<li class="${on ? 'yes' : 'no'}"><b>${esc(upper(w))}</b><span>${on ? 'Mentioned' : 'Not mentioned'}</span></li>`).join('')}</ul>
       <div class="p-line"><span>A line you could add</span><p>${esc(p.line)}</p></div></div>`,
   };
   const out = (l) => (l && web(l.url) ? `<a class="a-btn" href="${esc(web(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.label)}${icon('out')}</a>` : '');
 
   /** The steps. The homepage uses this too, so `id` keeps the two apart. */
   function steps(d, id) {
-    const found = d.steps.filter((s) => PROOF[s.proof?.kind]), rest = d.steps.filter((s) => !PROOF[s.proof?.kind]);
-    return `${found.length ? `<ol class="n-steps" data-steps>${found.map((s, k) => `
-      <li${k ? '' : ' class="on"'}><h4><button type="button" aria-expanded="${!k}" aria-controls="${id}-${k}">${esc(s.title)}</button></h4><div class="n-text"><p>${esc(s.text)}</p><div class="n-do"><span>Try this</span><p>${esc(s.todo)}</p>${out(s.link)}</div></div><div class="n-panel" id="${id}-${k}">${PROOF[s.proof.kind](d, s.proof)}${s.note ? `<p class="n-note">${esc(s.note)}</p>` : ''}</div></li>`).join('')}</ol>` : ''}${rest.length ? `<ol class="n-plain">${rest.map((s) => `<li><div><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div>${out(s.link)}</li>`).join('')}</ol>` : ''}`;
+    const pic = (s) => PROOF[s.proof?.kind], big = (s) => `<div class="p-page"><div class="p-line"><span>Try this</span><p>${esc(s.todo || s.title)}</p></div></div>`;
+    return `<ol class="n-steps" data-steps>${d.steps.map((s, k) => `
+      <li${k ? '' : ' class="on"'}><h4><button type="button" aria-expanded="${!k}" aria-controls="${id}-${k}">${esc(s.title)}</button></h4><div class="n-text"><p>${esc(s.text)}</p>${pic(s) ? `<div class="n-do"><span>Try this</span><p>${esc(s.todo)}</p>${out(s.link)}</div>` : s.link ? `<div class="n-do">${out(s.link)}</div>` : ''}</div><div class="n-panel${pic(s) || s.todo ? '' : ' same'}" id="${id}-${k}">${pic(s) ? pic(s)(d, s.proof) : big(s)}${s.note ? `<p class="n-note">${esc(s.note)}</p>` : ''}</div></li>`).join('')}</ol>`;
   }
 
   /** Makes the steps inside `el` work. */

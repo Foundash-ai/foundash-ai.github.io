@@ -10,12 +10,12 @@
 <meta property="og:url" content="https://getfoundash.com/ai-visibility-checker/">
 <meta property="og:title" content="AI visibility checker for ChatGPT">
 <meta property="og:description" content="See how often ChatGPT recommends your business and who it recommends instead. We ask the real website 10 times. First check free, weekly tracking $19 a month.">
-<meta property="og:image" content="https://getfoundash.com/og.jpg?v=2">
+<meta property="og:image" content="https://getfoundash.com/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="See if ChatGPT recommends you. The first check is free.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://getfoundash.com/og.jpg?v=2">
+<meta name="twitter:image" content="https://getfoundash.com/og.jpg?v=3">
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -237,7 +237,7 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
   var ruler=document.createElement('canvas').getContext('2d'), grows=window.CSS&&CSS.supports('field-sizing','content');
   $$('form[data-signup]').forEach(function(f,which){
     var kind=f.elements.kind, town=f.elements.town, biz=f.elements.biz, email=f.elements.email, weekly=f.elements.weekly||{}, an=$('[data-an]',f), err=$('.err',f), label=$('[data-label]',f), go=$('[type=submit]',f), picks=$$('.picks button:not([data-online])',f), net=$('[data-online]',f), online=false, done=f.nextElementSibling, touched=false;
-    function size(){if(grows)return;[kind,town].forEach(function(i){var c=getComputedStyle(i);ruler.font=c.fontWeight+' '+c.fontSize+' Geist, sans-serif';i.style.width=Math.ceil(ruler.measureText(i.value||i.placeholder).width+8)+'px'})}
+    function size(){if(grows)return;[kind,town].forEach(function(i){var c=getComputedStyle(i);ruler.font=c.fontWeight+' '+parseFloat(c.fontSize)*1.09+'px Jost, sans-serif';i.style.width=Math.ceil(ruler.measureText(i.value||i.placeholder).width+8)+'px'})}
     function sync(){an.textContent=article((kind.value||kind.placeholder).trim());picks.forEach(function(p){p.setAttribute('aria-pressed',p.textContent.toLowerCase()===kind.value.trim().toLowerCase())});size()}
     function placed(){return online||town.value.trim()}
     // People who sell online have no town, so the question drops it and the request says Online.

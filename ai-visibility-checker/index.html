@@ -134,7 +134,7 @@ input{font:inherit;letter-spacing:inherit;color:inherit;caret-color:var(--t1)}in
 .fineprint{padding:10px 20px 11px;border-top:1px solid #ffffff14;font-size:13px;color:#97a3ba}
 .done{max-width:600px;margin:30px 0 0;padding:22px;border-radius:16px;text-align:left;background:#121829f5;box-shadow:0 0 0 1px #ffffff2b;font-size:17px;color:var(--t2)}
 .done b{display:block;margin-bottom:4px;color:var(--t1);font-weight:510}
-.done[hidden]{display:none}
+.done p{margin:8px 0 0;overflow-wrap:anywhere}.done b+p{margin-top:0}.done .ex{display:inline-block;margin-top:14px}#example{scroll-margin-top:84px}.done[hidden]{display:none}
 .pill svg{transition:transform .25s var(--ease)}.pill:hover svg{transform:translateX(2px)}.pill.big{gap:8px;justify-content:center;border-radius:10px}
 .ask,.done{max-width:620px;margin-top:30px}.ask .fineprint{margin:0}
 .under{margin-top:14px;font-size:15px;color:#aeb6c5}
@@ -174,7 +174,7 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
       <div class="done" tabindex="-1" hidden></div>
 <p class="under">Your first check is free. Weekly tracking is $19 a month for websites on Wix.</p>
 
-<figure>
+<figure id="example">
 <div class="f-top"><div><h2>How often did ChatGPT name each restaurant?</h2><p>We asked "Can you recommend a restaurant in Charlotte, NC?" 10 times.</p></div></div>
 <div class="count"><table><caption class="sr">Answers out of 10 that named each restaurant</caption><colgroup><col><col><col></colgroup><tbody>
 <tr class="you"><th scope="row"><span class="r-name"><img src="data:image/webp;base64,UklGRsYEAABXRUJQVlA4WAoAAAAgAAAAXwAAXwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDhM1wIAAC9fwBcA16A2kpUK8BsdkUNEXxZtATZhZDMK2rZh0u7zpzRgiiJJao6cXhS/SzJOLDLwggZkMP+xH8cpavp6gMzo1rKXV2JGdIozY6iOvJarA1hi4tSIRvFEn+Edb0AcBgQIZEmy7bZNK+crR4W3/42KAB7uuw/O/ojovwO3bSNJSBE3c89s02N/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABc3FxcHJt4eXl5ebm5OTarQBQELm9vb29vLyexPnws8qm11lprrd3eTmFz6kHVFcUUBFdqT1Sya9loxurpXDNxa621lH0qZF/stsOVzsk6RuVta2l7vikiZTuxAd5PLamM/ZP1/Yi9Lm21hNQ+A/7rnlvEOLlQ1n++5uyhdx/bfDNI1uX4fr66l7tetZPRhsi63JkfNzfzZXsjb92cOUDapbZcbe71qbNhJ6WlSbsi+jd6kSZtKe439/qtw45Kk6+uSe7SoasGyFfXzS51om7D66gh8tV1Vsq0637D3qjZDGW+lRpmYEMJpyHVUcj3bT8BbiIiIiIiIiIiIiIiIj7GYSVMHvb9sVE1qmqttdbaD0P90K477vnpUTAZ+rlR88ufzVEOHJkZlFR/ZnykniNVs1O/I7nk1PLobp2bD5w6TnP7g7ulczn05tPiR6WbVA7u1t1v4SEzfLlNKPVWXmZYcZljpWWWFZZj27JuOVdUjEQn26haovPFp/mqYn14kqrNs8kpwN8e/p/6pxkA" width="22" height="22" alt="">Copper Wren Kitchen</span></th><td><span class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td><td class="n">4 of 10</td></tr>
@@ -274,6 +274,10 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
       setTimeout(function(){if(!touched){kind.placeholder=EX[i%5][0];town.placeholder=EX[i%5][1];sync()}kind.classList.remove('fade');town.classList.remove('fade')},300);
     },3200)}
     function fail(msg,el,link){err.textContent=msg;if(link)err.appendChild(link);err.hidden=false;if(el)el.focus()}
+    function next(q,also){var p=[document.createElement('p'),document.createElement('p'),document.createElement('a')];
+      p[0].textContent="We'll ask ChatGPT \""+q.replace(/[\s?]+$/,'')+'?" and count who it names.';
+      p[1].textContent='The result goes to '+email.value.trim()+", usually within 24 hours. Can't find it? Look in your spam folder for patrick@getfoundash.com.";
+      p[2].className='link ex';p[2].href='#example';p[2].textContent='See what a result looks like';if(also){var w=document.createElement('p');w.textContent=also;p.splice(2,0,w)}return p}
     function finished(title,nodes){done.textContent='';var b=document.createElement('b');b.textContent=title;done.appendChild(b);nodes.forEach(function(n){done.append(n)});f.hidden=true;f.style.display='none';done.hidden=false;done.focus()}
     f.addEventListener('submit',function(e){
       e.preventDefault();err.hidden=true;
@@ -289,7 +293,7 @@ article>ol{margin:14px 0 0;padding-left:1.25em;max-width:66ch;text-wrap:pretty}a
       go.disabled=true;label.textContent='Sending...';
       // Sent as plain text, because Google's server can't answer the extra question browsers ask before sending JSON.
       fetch(site.endpoint,{method:'POST',signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(30000):undefined,body:JSON.stringify({type:'request',business:biz.value,kind:kind.value,town:online?'Online':town.value,email:email.value,site:f.elements.site.value,weekly:!!weekly.checked,website:f.elements.website.value,page:location.pathname,from:site.from})})
-        .then(function(r){return r.json()}).then(function(r){if(!r.ok)throw new Error(r.error);finished('Got it.',["We'll email your result to "+email.value.trim()+'.'+(weekly.checked?" We'll also email you if weekly tracking opens for your website.":'')])})
+        .then(function(r){return r.json()}).then(function(r){if(!r.ok)throw new Error(r.error);finished('Got it.',next('Can you recommend '+article(kind.value.trim())+' '+kind.value.trim()+(online?'':' in '+town.value.trim()),weekly.checked&&"We'll also email you if weekly tracking opens for your website."))})
         .catch(function(){go.disabled=false;label.textContent='Get my free check';fail("That didn't go through. Try again, or email us instead: ",null,a)});
     });
   });

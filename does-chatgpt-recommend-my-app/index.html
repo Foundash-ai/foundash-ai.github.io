@@ -99,7 +99,7 @@ h1{max-width:14ch;font-size:clamp(42px,5.1vw,76px);font-weight:550;line-height:1
 .fineprint{padding:10px 20px 11px;border-top:1px solid #ffffff14;font-size:13px;color:#97a3ba}
 .done{max-width:600px;margin:30px 0 0;padding:22px;border-radius:16px;text-align:left;background:#121829f5;box-shadow:0 0 0 1px #ffffff2b;font-size:17px;color:var(--t2)}
 .done b{display:block;margin-bottom:4px;color:var(--t1);font-weight:510}
-.done[hidden]{display:none}
+.done p{margin:8px 0 0;overflow-wrap:anywhere}.done b+p{margin-top:0}.done .ex{display:inline-block;margin-top:14px}#example{scroll-margin-top:84px}.done[hidden]{display:none}
 @media (max-width:1000px){.lede{max-width:33ch}}
 @media (max-width:760px){
  .top nav{display:none}
@@ -433,7 +433,7 @@ textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radiu
 <form class="ask" data-signup novalidate><p class="first">What should we ask ChatGPT? You get the result by email, usually within 24 hours.</p><div class="say"><div data-two>Is there <span data-an>a</span> <input name="kind" aria-label="What kind of app it is" placeholder="Shopify app" maxlength="40" autocomplete="off" autocapitalize="none" enterkeyhint="next"> that <span class="nb"><textarea name="job" rows="1" aria-label="What it does" placeholder="puts a password on one page" maxlength="110" autocomplete="off" autocapitalize="none" enterkeyhint="next"></textarea><span data-q>?</span></span></div><div data-one hidden><textarea name="own" rows="1" aria-label="Your own question" placeholder="What's a good word game like Wordle?" maxlength="150" autocomplete="off" enterkeyhint="next"></textarea></div></div>
 <div class="more"><div><div class="pair"><label>Your app's name<input name="biz" autocomplete="off" maxlength="120" placeholder="e.g. Dollar Duet" enterkeyhint="next"></label><label>Link (optional)<input name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="yourapp.com" enterkeyhint="next"></label><label>Where to send the result<input name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@yourapp.com" enterkeyhint="send"></label></div><p class="fineprint">We use these to run your check and email you the result, usually within 24 hours. No card needed. <a class="link" href="/privacy/">Privacy</a></p></div></div><div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div><p class="err" role="alert" hidden></p>
 <div class="bar"><div class="left"><button type="button" class="swap" data-own>Write your own question</button></div><button class="pill big" type="submit"><span data-label>Check for free</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div></form><div class="done" tabindex="-1" hidden></div></div>
-<figure class="demo" data-demo></figure>
+<figure class="demo" data-demo id="example"></figure>
 <p class="cap4">This is a real check from December 26, 2026, with the answers shortened. We changed the apps' names and logos. The real app behind Quail Mail has millions of installs, so this doesn't only happen to small ones.</p>
 </section>
 <section class="self" id="how"><h2>How the check works</h2><ol><li><h3>You tell us what your app does</h3><p>Use the words a stranger would use, and leave your app's name out. If your question is very broad, we ask a narrower one and tell you which.</p></li>
@@ -506,6 +506,10 @@ textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radiu
       setTimeout(function(){if(!touched){kind.placeholder=EX[i%5][0];job.placeholder=EX[i%5][1];sync()}kind.classList.remove('fade');job.classList.remove('fade')},300);
     },3400)}
     function fail(msg,el){err.textContent=msg;err.hidden=false;if(el)el.focus()}
+    function next(q,also){var p=[document.createElement('p'),document.createElement('p'),document.createElement('a')];
+      p[0].textContent="We'll ask ChatGPT \""+q.replace(/[\s?]+$/,'')+'?" and count who it names.';
+      p[1].textContent='The result goes to '+email.value.trim()+", usually within 24 hours. Can't find it? Look in your spam folder for patrick@getfoundash.com.";
+      p[2].className='link ex';p[2].href='#example';p[2].textContent='See what a result looks like';if(also){var w=document.createElement('p');w.textContent=also;p.splice(2,0,w)}return p}
     function finished(head,nodes){done.textContent='';var b=document.createElement('b');b.textContent=head;done.appendChild(b);nodes.forEach(function(n){done.append(n)});f.hidden=true;done.hidden=false;done.focus()}
     f.addEventListener('submit',function(e){
       e.preventDefault();err.hidden=true;
@@ -521,7 +525,7 @@ textarea{font:inherit;color:inherit;letter-spacing:inherit;border:0;border-radiu
       if(!site.endpoint)return fail("That didn't go through. Try again in a minute.");
       go.disabled=true;label.textContent='Sending...';
       fetch(site.endpoint,{method:'POST',signal:window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(30000):undefined,body:JSON.stringify({type:'request',business:biz.value,kind:what,town:rest?'Online ...'+rest:'Online',email:email.value,site:link.value,weekly:false,website:f.elements.website.value,page:location.pathname,from:site.from})})
-        .then(function(r){return r.json()}).then(function(r){if(!r.ok)throw new Error(r.error);finished('Got it.',["We'll email your result to "+email.value.trim()+'.'])})
+        .then(function(r){return r.json()}).then(function(r){if(!r.ok)throw new Error(r.error);finished('Got it.',next(free?own.value.trim():'Is there '+article(kind.value.trim())+' '+kind.value.trim()+' that '+job.value.replace(/\s+/g,' ').trim()))})
         .catch(function(){go.disabled=false;label.textContent='Get my free check';fail("That didn't go through. Try again in a minute.")});
     });
   });

@@ -210,6 +210,9 @@ h4,q{margin:0}
 .n-plain{border-top:1px solid var(--hair)}.n-plain li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:18px 20px;border-bottom:1px solid var(--hair)}
 .n-plain h4{font-size:14px;font-weight:500;color:#fff}.n-plain li p{margin-top:4px;max-width:68ch;color:var(--sub);text-wrap:pretty}.a-none{padding:0 20px 16px;color:var(--sub)}
 .a-btn{align-self:center;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff26;font-size:13px;white-space:nowrap;transition:background .15s}.a-btn:hover{background:#ffffff14}.a-btn svg{width:14px;color:var(--sub)}
+.acts{display:flex;gap:8px;justify-self:end;margin-left:auto}.top .acts .pill{margin:0}.acts [data-copy]{background:transparent;color:#f7f8f8;box-shadow:inset 0 0 0 1px #ffffff33}.acts [data-copy]:hover{background:#ffffff14}
+@media (max-width:420px){.acts{gap:6px}.top .acts .pill{padding:0 10px;font-size:13px}}
+@media (max-width:370px){.acts [data-copy]{display:none}}
 .a-foot{max-width:80ch;margin:26px auto 0;padding:0 var(--gut) clamp(72px,9vw,120px);display:grid;gap:10px;text-align:center;font-size:14px;line-height:1.55;color:#8b909c;text-wrap:balance}
 .k-msg{padding:22vh var(--gut) 40vh;text-align:center;font-size:19px;color:#dfe6f3}
 @media (max-width:900px){.a-two{grid-template-columns:minmax(0,1fr)}.a-two>div+div{border:0;border-top:1px solid var(--hair)}.a-rank{padding-bottom:12px}.a-pane{height:auto;min-height:560px}}
@@ -270,7 +273,7 @@ h4,q{margin:0}
 <header class="top"><div class="wrap">
   <a href="/" aria-label="Foundash home"><img src="/logo-white.png" width="290" height="128" alt="foundash" class="mark"></a>
   <nav></nav>
-  <a class="pill" href="/#top" data-cta>Get a free check</a><button type="button" class="pill" data-copy hidden>Copy link</button>
+  <span class="acts"><button type="button" class="pill" data-copy hidden>Copy link</button><a class="pill" href="/#top" data-cta>Get a free check</a></span>
 </div></header>
 <main data-main><p class="k-msg" data-msg>Opening the result.</p>
 <noscript><p class="k-msg">Turn on JavaScript to see this result.</p></noscript></main>
@@ -297,7 +300,7 @@ h4,q{margin:0}
   $('[data-head]').innerHTML=C.head(d); $('[data-app-here]').innerHTML=C.app(d); $('[data-how]').textContent=d.method;
   if(d.example) $('[data-cap]').hidden=false;
   else{
-    document.title=d.business+' | Foundash check'; $('[data-mine]').hidden=false; $('[data-cta]').hidden=true; var b=$('[data-copy]'); b.hidden=false;
+    document.title=d.business+' | Foundash check'; $('[data-mine]').hidden=false; var b=$('[data-copy]'); b.hidden=false;
     b.onclick=async function(){ try{await navigator.clipboard.writeText(location.href);b.textContent='Copied'}catch(e){b.textContent='Copy it from the address bar'} setTimeout(function(){b.textContent='Copy link'},2200) };
   }
   C.open(main,d,{lamps:[].slice.call(document.querySelectorAll('.scene [data-b]'))});
